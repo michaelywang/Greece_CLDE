@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Greece 2026 — Complete Family Trip Planner</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:       #faf7f2;
+  --bg2:      #f2ede4;
+  --panel:    #ffffff;
+  --border:   #e0d8cc;
+  --border2:  #cfc6b8;
+  --text:     #1c1a17;
+  --muted:    #6b6358;
+  --faint:    #a89e92;
+
+  /* Athens / mainland — deep Aegean blue */
+  --ath:      #1a4a72;
+  --ath2:     #2d6ea8;
+  --athbg:    rgba(26,74,114,.06);
+  --athbrd:   rgba(26,74,114,.2);
+
+  /* Meteora — Byzantine gold */
+  --met:      #8a5c1a;
+  --met2:     #b87c2a;
+  --metbg:    rgba(138,92,26,.06);
+  --metbrd:   rgba(138,92,26,.2);
+
+  /* Naxos — turquoise sea */
+  --nax:      #0e7a7a;
+  --nax2:     #15a8a8;
+  --naxbg:    rgba(14,122,122,.06);
+  --naxbrd:   rgba(14,122,122,.2);
+
+  /* Crete — terracotta / Minoan */
+  --crt:      #8b2d2d;
+  --crt2:     #c04545;
+  --crtbg:    rgba(139,45,45,.06);
+  --crtbrd:   rgba(139,45,45,.2);
+
+  /* Urgent / price colors */
+  --green:    #1e7c45;
+  --amber:    #9a6800;
+  --red:      #c0392b;
+  --purple:   #5e3b8a;
+
+  --r:  12px;
+  --r2: 7px;
+  --shadow: 0 2px 16px rgba(28,26,23,.09);
+  --shadow-lg: 0 6px 32px rgba(28,26,23,.14);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* ── PROGRESS ───────────────────────────────── */
+#pb { position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--ath2),var(--nax2),var(--crt2));width:0;z-index:999;transition:width .1s; }
+
+/* ── NAV ────────────────────────────────────── */
+.nav {
+  position: sticky; top: 0; z-index: 90;
+  background: rgba(250,247,242,.94);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 0;
+  overflow-x: auto; padding: 0 6px;
+}
+.nav a {
+  padding: 13px 16px; font-size: 12px; font-weight: 500;
+  color: var(--muted); text-decoration: none;
+  border-bottom: 2px solid transparent; white-space: nowrap;
+  transition: .15s;
+}
+.nav a:hover { color: var(--text); }
+.nav a.ath  { color: var(--ath2); border-bottom-color: var(--ath); }
+.nav a.met  { color: var(--met2); border-bottom-color: var(--met); }
+.nav a.nax  { color: var(--nax2); border-bottom-color: var(--nax); }
+.nav a.crt  { color: var(--crt2); border-bottom-color: var(--crt); }
+
+/* ── HERO ───────────────────────────────────── */
+.hero {
+  background: linear-gradient(160deg, #0d2b4e 0%, #1a4a72 40%, #0e6060 75%, #5e2020 100%);
+  padding: 72px 40px 56px;
+  color: #fff;
+  position: relative; overflow: hidden;
+  text-align: center;
+}
+.hero::before {
+  content:''; position:absolute; inset:0;
+  background: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M0 0h40v40H0V0zm40 40h40v40H40V40zm0-40h2l-2 2V0zm0 4l4-4h2l-6 6V4zm0 4l8-8h2L40 10V8zm0 4L52 0h2L40 14v-2zm0 4L56 0h2L40 18v-2zm0 4L60 0h2L40 22v-2zm0 4L64 0h2L40 26v-2zm0 4L68 0h2L40 30v-2zm0 4L72 0h2L40 34v-2zm0 4L76 0h2L40 38v-2zm0 4L80 0v2L42 40h-2zm4 0L80 4v2L46 40h-2zm4 0L80 8v2L50 40h-2zm4 0L80 12v2L54 40h-2zm4 0L80 16v2L58 40h-2zm4 0L80 20v2L62 40h-2zm4 0L80 24v2L66 40h-2zm4 0L80 28v2L70 40h-2zm4 0L80 32v2L74 40h-2zm4 0L80 36v2L78 40h-2zm4 0L80 40v-2zm-2 2l2-2v2h-2z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.hero-badge {
+  display: inline-flex; align-items:center; gap:8px;
+  background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.2);
+  border-radius:100px; padding:5px 14px; font-size:11px;
+  font-family:'JetBrains Mono',monospace; letter-spacing:1px;
+  color:rgba(255,255,255,.8); margin-bottom:20px; position:relative;
+}
+.hero h1 {
+  font-family: 'Lora', serif; font-size: clamp(34px,5vw,62px);
+  font-weight: 400; line-height: 1.1; margin-bottom: 14px;
+  position: relative;
+}
+.hero h1 em { font-style:italic; color:#f5d48a; }
+.hero-sub { font-size:15px; color:rgba(255,255,255,.7); max-width:560px; margin:0 auto 28px; position:relative; }
+.hero-facts {
+  display:flex; flex-wrap:wrap; gap:10px; justify-content:center; position:relative;
+}
+.hf { background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.2); border-radius:6px; padding:5px 14px; font-size:12px; }
+
+/* ── WRAP ───────────────────────────────────── */
+.wrap { max-width:1200px; margin:0 auto; padding:0 24px; }
+.section { padding:56px 0; }
+.section+.section { border-top:1px solid var(--border); }
+
+/* ── HEADINGS ───────────────────────────────── */
+.sec-eyebrow {
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px; letter-spacing:3px; text-transform:uppercase;
+  color:var(--faint); margin-bottom:6px;
+}
+.sec-title {
+  font-family:'Lora',serif; font-size:clamp(22px,3vw,36px);
+  font-weight:400; line-height:1.2; margin-bottom:8px;
+}
+.sec-sub { font-size:14px; color:var(--muted); max-width:700px; margin-bottom:0; }
+
+/* ── DESTINATION DECISION ───────────────────── */
+.dest-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; margin-top:28px; }
+.dest-card {
+  border-radius:var(--r); padding:22px 24px;
+  background:var(--panel); border:1px solid var(--border);
+  box-shadow:var(--shadow);
+}
+.dest-card.selected { box-shadow:var(--shadow-lg); }
+.dest-card.ath-card { border-top:4px solid var(--ath); }
+.dest-card.met-card { border-top:4px solid var(--met); }
+.dest-card.nax-card { border-top:4px solid var(--nax); }
+.dest-card.crt-card { border-top:4px solid var(--crt); }
+.dc-header { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+.dc-icon { font-size:26px; }
+.dc-name { font-family:'Lora',serif; font-size:20px; font-weight:400; }
+.dc-days { font-size:11px; font-family:'JetBrains Mono',monospace; color:var(--faint); margin-bottom:10px; }
+.dc-why { font-size:13px; color:var(--muted); line-height:1.6; margin-bottom:12px; }
+.dc-tags { display:flex; flex-wrap:wrap; gap:5px; }
+.dct { border-radius:4px; padding:2px 8px; font-size:11px; font-weight:500; }
+
+/* ── TAG COLORS ─────────────────────────────── */
+.t-ath { background:var(--athbg); color:var(--ath2); border:1px solid var(--athbrd); }
+.t-met { background:var(--metbg); color:var(--met2); border:1px solid var(--metbrd); }
+.t-nax { background:var(--naxbg); color:var(--nax2); border:1px solid var(--naxbrd); }
+.t-crt { background:var(--crtbg); color:var(--crt2); border:1px solid var(--crtbrd); }
+.t-grn { background:rgba(30,124,69,.08); color:var(--green); border:1px solid rgba(30,124,69,.2); }
+.t-amb { background:rgba(154,104,0,.08); color:var(--amber); border:1px solid rgba(154,104,0,.2); }
+.t-red { background:rgba(192,57,43,.08); color:var(--red); border:1px solid rgba(192,57,43,.2); }
+.t-pur { background:rgba(94,59,138,.08); color:var(--purple); border:1px solid rgba(94,59,138,.2); }
+
+/* ── ISLAND ANALYSIS ────────────────────────── */
+.island-compare { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin-top:24px; }
+@media(max-width:860px){ .island-compare { grid-template-columns:1fr; } }
+.ic { background:var(--panel); border:1px solid var(--border); border-radius:var(--r); overflow:hidden; box-shadow:var(--shadow); }
+.ic-header { padding:16px 20px; border-bottom:1px solid var(--border); }
+.ic-title { font-family:'Lora',serif; font-size:18px; font-weight:400; margin-bottom:3px; }
+.ic-sub { font-size:12px; color:var(--muted); }
+.ic-body { padding:16px 20px; font-size:13px; color:var(--muted); line-height:1.65; }
+.ic-verdict {
+  padding:12px 20px; border-top:1px solid var(--border);
+  font-size:12px; font-weight:600; letter-spacing:.3px;
+}
+.ic.winner { border-color:var(--nax); }
+.ic.winner .ic-header { background:var(--naxbg); border-bottom-color:var(--naxbrd); }
+.ic.winner .ic-title { color:var(--nax); }
+.ic.winner .ic-verdict { color:var(--nax2); background:var(--naxbg); }
+.ic.good .ic-verdict { color:var(--amber); }
+.ic.skip .ic-verdict { color:var(--muted); }
+
+/* ── ITINERARY TABLE ────────────────────────── */
+.itin-wrap {
+  background:var(--panel); border-radius:var(--r); border:1px solid var(--border);
+  box-shadow:var(--shadow-lg); overflow:hidden; margin-top:28px;
+}
+.itin-table { width:100%; border-collapse:collapse; font-size:13px; }
+.itin-table thead tr { background:var(--text); color:#fff; }
+.itin-table thead th {
+  padding:13px 14px; text-align:left;
+  font-size:10px; font-weight:600; letter-spacing:1px;
+  text-transform:uppercase; white-space:nowrap;
+}
+.itin-table tbody tr { border-bottom:1px solid var(--border); transition:background .1s; }
+.itin-table tbody tr:hover { background:var(--bg); }
+.itin-table tbody td { padding:12px 14px; vertical-align:top; }
+.itin-table tbody td:first-child { white-space:nowrap; }
+
+/* Day label column */
+.day-cell { display:flex; flex-direction:column; gap:2px; }
+.day-num { font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:500; }
+.day-date { font-size:10px; color:var(--faint); }
+.day-dest-badge {
+  margin-top:4px; display:inline-block;
+  border-radius:3px; padding:1px 7px; font-size:10px; font-weight:600;
+  letter-spacing:.3px;
+}
+.b-ath { background:var(--athbg); color:var(--ath2); border:1px solid var(--athbrd); }
+.b-met { background:var(--metbg); color:var(--met2); border:1px solid var(--metbrd); }
+.b-nax { background:var(--naxbg); color:var(--nax2); border:1px solid var(--naxbrd); }
+.b-crt { background:var(--crtbg); color:var(--crt2); border:1px solid var(--crtbrd); }
+
+.act-title { font-weight:600; font-size:13px; margin-bottom:3px; }
+.act-desc { font-size:12px; color:var(--muted); line-height:1.5; }
+.act-tags { display:flex; flex-wrap:wrap; gap:4px; margin-top:5px; }
+.at { font-size:10px; padding:1px 7px; border-radius:3px; }
+
+/* Booking cell */
+.book-cell { min-width:180px; }
+.bk-item { margin-bottom:8px; }
+.bk-item:last-child { margin-bottom:0; }
+.bk-name { font-size:11px; font-weight:600; margin-bottom:2px; }
+.bk-link {
+  display:inline-flex; align-items:center; gap:3px;
+  font-size:11px; color:var(--ath2); text-decoration:none;
+  border:1px solid var(--athbrd); background:var(--athbg);
+  border-radius:4px; padding:2px 8px; transition:.15s;
+}
+.bk-link:hover { opacity:.75; }
+.bk-link.nax { color:var(--nax2); border-color:var(--naxbrd); background:var(--naxbg); }
+.bk-link.met { color:var(--met2); border-color:var(--metbrd); background:var(--metbg); }
+.bk-link.crt { color:var(--crt2); border-color:var(--crtbrd); background:var(--crtbg); }
+.bk-link.grn { color:var(--green); border-color:rgba(30,124,69,.2); background:rgba(30,124,69,.06); }
+.bk-price { font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--muted); margin-top:1px; }
+
+.urg-badge {
+  display:inline-block; border-radius:3px; padding:1px 7px;
+  font-size:9px; font-weight:700; letter-spacing:.5px; text-transform:uppercase;
+}
+.u-now  { background:rgba(192,57,43,.1); color:var(--red); border:1px solid rgba(192,57,43,.25); }
+.u-week { background:rgba(154,104,0,.1); color:var(--amber); border:1px solid rgba(154,104,0,.25); }
+.u-month { background:rgba(26,74,114,.1); color:var(--ath2); border:1px solid var(--athbrd); }
+
+/* Row striping by section */
+.row-travel td { background:rgba(0,0,0,.025); }
+.row-ath td { background:rgba(26,74,114,.025); }
+.row-met td { background:rgba(138,92,26,.025); }
+.row-nax td { background:rgba(14,122,122,.025); }
+.row-crt td { background:rgba(139,45,45,.025); }
+.row-section td {
+  padding:8px 14px; background:var(--bg2);
+  font-size:10px; font-weight:700; letter-spacing:2px;
+  text-transform:uppercase; color:var(--muted);
+}
+
+/* ── NOTES & ALERTS ─────────────────────────── */
+.note {
+  border-radius:var(--r2); padding:14px 18px;
+  margin:12px 0; font-size:13px; line-height:1.55;
+}
+.n-ath { background:var(--athbg); border:1px solid var(--athbrd); }
+.n-met { background:var(--metbg); border:1px solid var(--metbrd); }
+.n-nax { background:var(--naxbg); border:1px solid var(--naxbrd); }
+.n-crt { background:var(--crtbg); border:1px solid var(--crtbrd); }
+.n-grn { background:rgba(30,124,69,.06); border:1px solid rgba(30,124,69,.2); }
+.n-amb { background:rgba(154,104,0,.06); border:1px solid rgba(154,104,0,.2); }
+.n-red { background:rgba(192,57,43,.05); border:1px solid rgba(192,57,43,.2); }
+.n-info { background:rgba(94,59,138,.05); border:1px solid rgba(94,59,138,.2); }
+.note strong { color:var(--text); }
+
+/* ── COST GRID ───────────────────────────────── */
+.cost-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:24px; }
+@media(max-width:700px) { .cost-grid { grid-template-columns:1fr; } }
+.cost-block { background:var(--panel); border:1px solid var(--border); border-radius:var(--r); overflow:hidden; box-shadow:var(--shadow); }
+.cb-header { padding:14px 18px; font-weight:600; font-size:13px; border-bottom:1px solid var(--border); }
+.cost-row { display:flex; justify-content:space-between; gap:12px; padding:10px 18px; border-bottom:1px solid rgba(0,0,0,.04); font-size:13px; }
+.cost-row:last-child { border-bottom:none; }
+.cr-label { color:var(--muted); }
+.cr-val { font-family:'JetBrains Mono',monospace; font-size:12px; }
+.cost-total { display:flex; justify-content:space-between; padding:14px 18px; border-top:2px solid var(--border); font-weight:700; }
+.ct-num { font-family:'JetBrains Mono',monospace; font-size:18px; }
+.ct-pp { font-size:11px; color:var(--muted); font-weight:400; }
+
+/* ── MASTER CHECKLIST ───────────────────────── */
+.master-ck { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:24px; }
+@media(max-width:780px) { .master-ck { grid-template-columns:1fr; } }
+.ck-col h4 {
+  font-family:'JetBrains Mono',monospace; font-size:10px;
+  letter-spacing:2.5px; text-transform:uppercase; padding:10px 14px;
+  border-radius:var(--r2) var(--r2) 0 0; border:1px solid var(--border);
+  border-bottom:none;
+}
+.ck-col.ck-now h4 { color:var(--red); background:rgba(192,57,43,.05); border-color:rgba(192,57,43,.2); }
+.ck-col.ck-week h4 { color:var(--amber); background:rgba(154,104,0,.05); border-color:rgba(154,104,0,.2); }
+.ck-col.ck-month h4 { color:var(--ath2); background:var(--athbg); border-color:var(--athbrd); }
+.ck-col.ck-pre h4 { color:var(--green); background:rgba(30,124,69,.05); border-color:rgba(30,124,69,.2); }
+.ck-list { list-style:none; }
+.ck-item {
+  display:flex; gap:10px; padding:12px 14px;
+  border:1px solid var(--border); border-top:none;
+  cursor:pointer; transition:background .1s;
+}
+.ck-item:hover { background:var(--bg); }
+.ck-item:last-child { border-radius:0 0 var(--r2) var(--r2); }
+.ck-box {
+  width:16px; height:16px; flex-shrink:0; margin-top:3px;
+  border:2px solid var(--border2); border-radius:3px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:10px; font-weight:700; transition:.15s; cursor:pointer;
+}
+.ck-item.done { opacity:.55; }
+.ck-item.done .ck-box { background:var(--green); border-color:var(--green); color:#fff; }
+.ck-title { font-weight:600; font-size:13px; line-height:1.3; }
+.ck-desc { font-size:11px; color:var(--muted); margin-top:3px; line-height:1.5; }
+.ck-links { display:flex; flex-wrap:wrap; gap:4px; margin-top:5px; }
+.ckl {
+  display:inline-flex; align-items:center; gap:3px;
+  font-size:11px; text-decoration:none;
+  border-radius:3px; padding:2px 8px; transition:.1s;
+}
+.ckl:hover { opacity:.8; }
+.ckl.ath { color:var(--ath2); background:var(--athbg); border:1px solid var(--athbrd); }
+.ckl.nax { color:var(--nax2); background:var(--naxbg); border:1px solid var(--naxbrd); }
+.ckl.crt { color:var(--crt2); background:var(--crtbg); border:1px solid var(--crtbrd); }
+.ckl.met { color:var(--met2); background:var(--metbg); border:1px solid var(--metbrd); }
+.ckl.grn { color:var(--green); background:rgba(30,124,69,.06); border:1px solid rgba(30,124,69,.2); }
+
+/* ── CONTEXT BOXES ───────────────────────────── */
+.ctx-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; margin-top:24px; }
+.ctx { background:var(--panel); border:1px solid var(--border); border-radius:var(--r); padding:20px 22px; box-shadow:var(--shadow); }
+.ctx-icon { font-size:22px; margin-bottom:8px; }
+.ctx-title { font-weight:600; font-size:14px; margin-bottom:6px; }
+.ctx-body { font-size:13px; color:var(--muted); line-height:1.65; }
+.ctx-body strong { color:var(--text); }
+
+/* ── VEG SECTION ─────────────────────────────── */
+.veg-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin-top:20px; }
+.vr { background:rgba(30,124,69,.04); border:1px solid rgba(30,124,69,.15); border-radius:var(--r2); padding:14px 16px; }
+.vr-dest { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--green); margin-bottom:4px; }
+.vr-title { font-weight:600; font-size:13px; margin-bottom:6px; }
+.vr-body { font-size:12px; color:var(--muted); line-height:1.6; }
+
+/* ── RESPONSIVE ──────────────────────────────── */
+@media(max-width:700px) {
+  .wrap { padding:0 16px; }
+  .hero { padding:48px 20px 40px; }
+  .section { padding:40px 0; }
+  .itin-table { font-size:12px; }
+  .itin-table thead th, .itin-table tbody td { padding:10px 10px; }
+  .book-cell { min-width:140px; }
+}
+
+footer {
+  background:var(--text); color:rgba(255,255,255,.5);
+  text-align:center; padding:36px 24px;
+  font-size:12px; line-height:1.7;
+}
+footer strong { color:rgba(255,255,255,.8); }
+</style>
+</head>
+<body>
+<div id="pb"></div>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="#destination">Route Decision</a>
+  <a href="#islands">Island Analysis</a>
+  <a href="#dates">Optimal Dates</a>
+  <a href="#itinerary">📅 Itinerary</a>
+  <a href="#context">Context & Tips</a>
+  <a href="#food">🥦 Food & Veg</a>
+  <a href="#costs">💰 Costs</a>
+  <a href="#checklist">✅ Checklist</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">⚡ Full Planning Guide · Booking from Chatham NJ · March 2026</div>
+  <h1>Greece 2026<br><em>Family Trip Planner</em></h1>
+  <p class="hero-sub">Athens · Meteora · Naxos · Crete — The optimal route for 2 seniors + 3 adults, 2 vegetarians, relaxed pace with depth</p>
+  <div class="hero-facts">
+    <span class="hf">🗓 May 22 – June 1 (Window A)</span>
+    <span class="hf">11 Days · 10 Nights</span>
+    <span class="hf">✈ EWR → ATH nonstop</span>
+    <span class="hf">No visa required</span>
+    <span class="hf">🇬🇷 Level 2 Advisory</span>
+    <span class="hf">~$12,500 total (5 pax)</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- DESTINATION OVERVIEW                        -->
+<!-- ═══════════════════════════════════════════ -->
+<section class="section" id="destination">
+<div class="wrap">
+  <div class="sec-eyebrow">Section 01 — The Route</div>
+  <h2 class="sec-title">Why This Specific Route: Athens → Meteora → Naxos → Crete</h2>
+  <p class="sec-sub">Each destination serves a distinct purpose for your group. Together they create a trip with extraordinary range: deep antiquity, surreal natural drama, relaxed island life, and Minoan civilization — without ever feeling rushed.</p>
+
+  <div class="dest-grid">
+    <div class="dest-card ath-card selected">
+      <div class="dc-header"><span class="dc-icon">🏛️</span><h3 class="dc-name">Athens</h3></div>
+      <div class="dc-days">Nights 1–2 · Days 1–3</div>
+      <div class="dc-why">The essential entry point. Two nights gives you the Acropolis, National Archaeological Museum, Acropolis Museum, and the ancient Agora — the foundations of Western civilization walked in one day. Arrive here, recover from the flight, and launch into the country's soul before heading north.</div>
+      <div class="dc-tags">
+        <span class="dct t-ath">Acropolis</span>
+        <span class="dct t-ath">Archaeology Museum</span>
+        <span class="dct t-ath">Plaka</span>
+        <span class="dct t-grn">Excellent veg dining</span>
+      </div>
+    </div>
+    <div class="dest-card met-card selected">
+      <div class="dc-header"><span class="dc-icon">⛪</span><h3 class="dc-name">Meteora</h3></div>
+      <div class="dc-days">Nights 3–4 · Days 4–5</div>
+      <div class="dc-why">The most unexpected sight in all of Greece. Monasteries built into sheer rock pinnacles 400 metres above the valley floor — still inhabited, still ringing their bells. Two nights lets you catch sunrise, sunset, and a full monastery circuit without rushing. Mandatory. Nothing else in Europe compares.</div>
+      <div class="dc-tags">
+        <span class="dct t-met">UNESCO</span>
+        <span class="dct t-met">Monasteries</span>
+        <span class="dct t-met">Sunrise views</span>
+        <span class="dct t-grn">Very accessible seniors</span>
+      </div>
+    </div>
+    <div class="dest-card nax-card selected">
+      <div class="dc-header"><span class="dc-icon">🌊</span><h3 class="dc-name">Naxos</h3></div>
+      <div class="dc-days">Nights 5–7 · Days 6–8</div>
+      <div class="dc-why">The best island in Greece for a mixed family group — especially over Santorini or Mykonos. Longest sandy beaches in the Cyclades (Plaka is 8km of car-free white sand). Excellent traditional food. A medieval Venetian kastro. Ancient temple ruins. Local mountain villages. Affordable and genuinely local feeling, even in summer. 3 nights lets you breathe.</div>
+      <div class="dc-tags">
+        <span class="dct t-nax">Best Cyclades beaches</span>
+        <span class="dct t-nax">Venetian Kastro</span>
+        <span class="dct t-nax">Low crowds (vs Santorini)</span>
+        <span class="dct t-grn">Top vegetarian food</span>
+      </div>
+    </div>
+    <div class="dest-card crt-card selected">
+      <div class="dc-header"><span class="dc-icon">🏺</span><h3 class="dc-name">Crete</h3></div>
+      <div class="dc-days">Nights 8–10 · Days 9–11</div>
+      <div class="dc-why">Europe's oldest civilization, the finest archaeological museum in the world for Minoan artifacts, and the most stunning beach in Greece (Elafonissi, pink sand). 3 nights in western Crete centered on Chania gives you the Venetian harbour, Knossos Palace, Heraklion Museum, and a world-class final act before flying home. Samaria Gorge is an optional split-activity day for the active adults.</div>
+      <div class="dc-tags">
+        <span class="dct t-crt">Knossos (3,500 BCE)</span>
+        <span class="dct t-crt">Elafonissi Beach</span>
+        <span class="dct t-crt">Chania Venetian Harbour</span>
+        <span class="dct t-grn">Blue Zone diet (veg paradise)</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="note n-grn" style="margin-top:20px">
+    <strong>Why not Santorini or Mykonos?</strong> Both are extraordinary islands — but for your specific group they're suboptimal. Santorini has notoriously bad beaches (black pebbles, drop-off cliffs), extreme crowds, extreme prices, and is heavily overrun by cruise ships in May–June. Mykonos is primarily a party island. Naxos gives you Santorini's Cycladic charm (whitewashed villages, Aegean views) with sandy beaches, genuine local life, better food, and a fraction of the crowd. You can see Santorini's famous caldera view on a sunset catamaran tour from Naxos if desired — without paying Santorini hotel prices.
+  </div>
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- ISLAND ANALYSIS                             -->
+<!-- ═══════════════════════════════════════════ -->
+<section class="section" id="islands">
+<div class="wrap">
+  <div class="sec-eyebrow">Section 02 — Island Selection</div>
+  <h2 class="sec-title">Island Comparison: Why Naxos Wins for Your Group</h2>
+  <p class="sec-sub">Every island considered against your family's composition: 2 fit seniors (67), 3 active adults (30s), 2 vegetarians, interest in nature/history/food, relaxed-to-moderate pace.</p>
+
+  <div class="island-compare">
+    <div class="ic winner">
+      <div class="ic-header">
+        <div class="ic-title">✅ Naxos <span style="font-size:14px;color:var(--muted);font-family:'Outfit',sans-serif">— Our Pick</span></div>
+        <div class="ic-sub">Cyclades · 3 nights recommended · 45-min ferry from Paros</div>
+      </div>
+      <div class="ic-body">
+        <strong style="color:var(--text)">Why it wins for your family:</strong> Naxos has the longest, finest sandy beaches in the Cyclades (Plaka, Agios Georgios, Agios Prokopios). Shallow water, clean, car-free. Perfect for seniors who want beach time without hazard. The walled Venetian Kastro in Naxos Town is a medieval maze with brilliant restaurants inside. Portara (ancient marble gateway, 530 BCE) is a 5-minute flat walk from the port. Mountain villages (Apeiranthos, Filoti) look carved from marble and are reachable by rental car in 30 minutes. Temple of Demeter — not crowded, extraordinary. Food is extraordinary — Naxian potatoes and cheese are famous throughout Greece. Prices are 30–40% below Santorini.
+      </div>
+      <div class="ic-verdict">⭐ Best for families, seniors, vegetarians, history lovers, beach lovers — all in one.</div>
+    </div>
+
+    <div class="ic good">
+      <div class="ic-header">
+        <div class="ic-title">✓ Crete <span style="font-size:14px;color:var(--muted);font-family:'Outfit',sans-serif">— Also Selected (as 2nd island)</span></div>
+        <div class="ic-sub">Largest Greek island · Own leg of the trip · 45-min flight from Athens</div>
+      </div>
+      <div class="ic-body">
+        Crete is so large it functions as a country unto itself. For your purposes it adds something no Cyclades island can: <strong style="color:var(--text)">depth of civilization</strong>. Knossos (1,700 BCE palace) and the Heraklion Archaeological Museum are world-class. Chania's Venetian harbour is one of the most beautiful townscapes in Greece. Elafonissi beach (pink sand, shallow lagoon) is accessible enough for seniors and spectacular enough to be a standout memory. Samaria Gorge (16km) is available as a split-activity day for the active adults. Crete anchors the trip with serious history and the best beach finale possible.
+      </div>
+      <div class="ic-verdict">✓ Perfect second island — adds history, world-class beaches, and authentic Cretan cuisine.</div>
+    </div>
+
+    <div class="ic skip">
+      <div class="ic-header">
+        <div class="ic-title">⚠ Skipped: Santorini, Mykonos, Paros</div>
+        <div class="ic-sub">All excellent — but not optimal for your group in May</div>
+      </div>
+      <div class="ic-body">
+        <strong style="color:var(--text)">Santorini:</strong> Stunning caldera views but poor beaches (black pebble, steep drops). Very expensive. Cruise ship crowds even in May. Best for honeymoons/couples. The unique caldera views are worth 1–2 nights, but 3+ nights is overindulgent for its cost.<br><br>
+        <strong style="color:var(--text)">Mykonos:</strong> Nightlife-focused, extremely expensive, crowded. Great beaches but poor fit for seniors and vegetarians.<br><br>
+        <strong style="color:var(--text)">Paros:</strong> Excellent — almost as good as Naxos, slightly more polished/romantic. Slightly worse beaches. Either could work but Naxos edges it for your group size and composition.<br><br>
+        <strong style="color:var(--text)">Consider:</strong> A Santorini sunset catamaran excursion from Naxos (1 day, ~$80/person) gives you the caldera view without 3 nights of Santorini hotel pricing.
+      </div>
+      <div class="ic-verdict">Skipped — Naxos + Crete is the stronger pairing for your interests and budget.</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- OPTIMAL DATES                               -->
+<!-- ═══════════════════════════════════════════ -->
+<section class="section" id="dates">
+<div class="wrap">
+  <div class="sec-eyebrow">Section 03 — Timing</div>
+  <h2 class="sec-title">Optimal Dates: May 22 – June 1, 2026</h2>
+  <p class="sec-sub">Window A remains the single best choice. Here's precisely why — and what changes if you shift dates.</p>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:24px">
+    <div class="note n-grn">
+      <strong>✅ May 22 – June 1 (Window A) — Recommended</strong><br>
+      Memorial Day May 25 = only 4–5 PTO days used for an 11-day trip. Late May is widely considered the sweet spot for mainland Greece and the Cyclades: temperatures 20–25°C, sea reaching 19–21°C (swimmable for fit people), wildflowers still blooming, minimal crowds vs. July/August, and almost zero chance of rain. Acropolis and Meteora are dramatically less crowded than July.
+    </div>
+    <div class="note n-amb">
+      <strong>⚠ June 5–14 (Window B) — Acceptable</strong><br>
+      5 PTO days, 10 days travel. Still good weather (24–28°C), sea now 22°C+. Slightly more tourists at Meteora. Slightly better for Naxos beach (warmer sea). Crete gets busier. All sites fully operational. Hotels may be 10–15% more expensive than late May.
+    </div>
+    <div class="note n-red">
+      <strong>⛔ July 4 Window (Window C) — Avoid for Greece</strong><br>
+      June 27–July 7: peak tourist season. Meteora monasteries extremely crowded, Acropolis brutally hot (35°C+), Naxos prices spike, ferries booked out weeks in advance. Unless you book 6+ months ahead, availability for good hotels will be very limited. The experience suffers significantly.
+    </div>
+    <div class="note n-ath">
+      <strong>ℹ Why May 22 Specifically?</strong><br>
+      Departing Friday evening gives you Saturday–Sunday in Athens before Memorial Day Monday on the road. Returning Sunday May 31 means a full Monday at home recovering — zero work pressure. The flight lands you back in Chatham by Sunday evening with Memorial Day as a guaranteed buffer.
+    </div>
+  </div>
+
+  <div class="note n-red" style="margin-top:16px">
+    <strong>⚠ Critical: Acropolis Tickets — Act Immediately.</strong> Tickets for summer (April–October) become available beginning April 1. Tickets are non-refundable once purchased from the official government site. The official site only sells <a href="https://hhticket.gr" style="color:var(--ath2)">up to 3 months in advance</a>, which means <strong>May 22–24 Athens slots open around February 22–24, 2026 — they are already available now.</strong> Book your 8:00 AM slot at GetYourGuide (refundable) immediately — official site tickets are non-refundable and the site is confusing. Go at 8am and use the south entrance near the Acropolis Museum to skip the worst queues. Avoid 9am–11am when cruise ship crowds arrive.
+  </div>
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- MASTER ITINERARY TABLE                      -->
+<!-- ═══════════════════════════════════════════ -->
+<section class="section" id="itinerary">
+<div class="wrap">
+  <div class="sec-eyebrow">Section 04 — Full Plan</div>
+  <h2 class="sec-title">Day-by-Day Itinerary with All Bookings</h2>
+  <p class="sec-sub">Every pre-bookable item flagged with urgency level and direct booking link. Prices shown per person unless noted.</p>
+
+  <div class="itin-wrap">
+  <table class="itin-table">
+    <thead>
+      <tr>
+        <th>Day / Date</th>
+        <th>Where</th>
+        <th>Activities & Highlights</th>
+        <th>🏨 Hotel (3 rooms)</th>
+        <th>🎟 Pre-Book Now</th>
+        <th>💰 Est. Spend/Day</th>
+      </tr>
+    </thead>
+    <tbody>
+
+      <!-- TRAVEL DAY -->
+      <tr class="row-section"><td colspan="6">✈ DEPARTURE — CHATHAM TO ATHENS</td></tr>
+      <tr class="row-travel">
+        <td><div class="day-cell"><span class="day-num">Day 1</span><span class="day-date">Fri May 22</span><span class="day-dest-badge b-ath">Travel</span></div></td>
+        <td>EWR → ATH</td>
+        <td>
+          <div class="act-title">Evening departure EWR · Overnight flight</div>
+          <div class="act-desc">Emirates EK209 departs EWR 11:45 PM, arrives ATH 4:00 PM Sat (May 23). Boeing 777-300ER. Checked baggage included. Meal included. Economy is fine for a 9h 15m overnight — consider premium economy for the 2 seniors ($400–600 upgrade pp). Bring neck pillows and eye masks. Athens airport metro to city center (~€10, 40 min).</div>
+          <div class="act-tags"><span class="at t-ath">Overnight flight</span><span class="at t-grn">Emirates: bag included</span></div>
+        </td>
+        <td>
+          <div class="bk-name">Athens — check in Sat May 23</div>
+          <div class="bk-item">
+            <div class="bk-name">Hotel Electra Palace Athens</div>
+            <a href="https://www.booking.com/hotel/gr/electra-palace-athens.en-gb.html" target="_blank" class="bk-link">→ booking.com</a>
+            <div class="bk-price">~$195–240/room/night</div>
+          </div>
+        </td>
+        <td>
+          <div class="bk-item">
+            <div class="bk-name">✈ Emirates EK209 EWR→ATH <span class="urg-badge u-now">Book Now</span></div>
+            <a href="https://www.emirates.com/us/english/book/fly/" target="_blank" class="bk-link">→ emirates.com</a>
+            <a href="https://www.google.com/flights?hl=en#flt=EWR.ATH.2026-05-22*ATH.HER.2026-05-31;c:USD;e:1;sd:1;t:f" target="_blank" class="bk-link">→ Google Flights</a>
+            <div class="bk-price">~$480–680/person RT</div>
+          </div>
+        </td>
+        <td><span style="font-family:'JetBrains Mono',monospace;font-size:12px">Flights + airport<br>$2,600–3,800 total</span></td>
+      </tr>
+
+      <!-- ATHENS -->
+      <tr class="row-section"><td colspan="6">🏛 ATHENS — ACROPOLIS, ANCIENT AGORA, PLAKA</td></tr>
+      <tr class="row-ath">
+        <td><div class="day-cell"><span class="day-num">Day 2</span><span class="day-date">Sat May 23</span><span class="day-dest-badge b-ath">Athens</span></div></td>
+        <td>Athens — Monastiraki, Plaka, Syntagma</td>
+        <td>
+          <div class="act-title">Arrive 4 PM · Easy Orientation Afternoon</div>
+          <div class="act-desc">Check in. Light jet-lag recovery day. Evening walk: Monastiraki Square → Plaka neighbourhood → Hadrian's Arch (free, just walk past) → Filopappou Hill for free panoramic Acropolis view at sunset (no ticket needed). Dinner in Plaka. Early bed — Acropolis tomorrow at 8 AM.</div>
+          <div class="act-tags"><span class="at t-ath">Free exploration</span><span class="at t-grn">No bookings needed today</span></div>
+        </td>
+        <td rowspan="2">
+          <div class="bk-item">
+            <div class="bk-name">🏨 Hotel Electra Palace Athens <span class="urg-badge u-now">Book Now</span></div>
+            <div class="bk-price">Rooftop pool with Acropolis view · Central Syntagma · Elevator · Senior-accessible rooms on request</div>
+            <a href="https://www.booking.com/hotel/gr/electra-palace-athens.en-gb.html" target="_blank" class="bk-link">→ booking.com</a>
+            <a href="https://www.electrahotels.gr/hotels/electra-palace-athens/" target="_blank" class="bk-link">→ Official site</a>
+            <div class="bk-price">~$195–240/room/nt · 3 rooms · 2 nights = $1,170–1,440</div>
+          </div>
+          <div class="bk-item" style="margin-top:10px">
+            <div class="bk-name">Alternative: Hotel Grande Bretagne <span class="urg-badge u-now">Premium</span></div>
+            <a href="https://www.booking.com/hotel/gr/grandebretagne.html" target="_blank" class="bk-link">→ booking.com</a>
+            <div class="bk-price">~$380–520/room/nt · Historic landmark · Worth it for the experience</div>
+          </div>
+        </td>
+        <td>
+          <div class="bk-item">
+            <div class="bk-name">📋 Register STEP (all 5) <span class="urg-badge u-now">Do Today</span></div>
+            <a href="https://step.state.gov" target="_blank" class="bk-link">→ step.state.gov</a>
+          </div>
+        </td>
+        <td><span style="font-family:'JetBrains Mono',monospace;font-size:12px">Hotel: $585–720<br>Dinner+taxi: ~$120<br>≈ $700–840/day</span></td>
+      </tr>
+      <tr class="row-ath">
+        <td><div class="day-cell"><span class="day-num">Day 3</span><span class="day-date">Sun May 24</span><span class="day-dest-badge b-ath">Athens</span></div></td>
+        <td>Athens — Acropolis, Acropolis Museum, Ancient Agora</td>
+        <td>
+          <div class="act-title">⭐ The Acropolis & Full Athens Ancient Circuit</div>
+          <div class="act-desc"><strong>8:00 AM:</strong> Arrive Acropolis via south (Theatre of Dionysus) entrance — the least crowded gate. Parthenon, Erechtheion, Temple of Athena Nike, Theatre of Dionysus. Allow 2.5 hours. <strong>11:00 AM:</strong> Walk directly to Acropolis Museum (200m from south entrance). World's finest collection of Parthenon sculpture. Plan 2 hours. <strong>1:30 PM:</strong> Lunch in Makrygianni neighbourhood (good vegetarian options). <strong>3:00 PM:</strong> Ancient Agora — Socrates taught here; Stoa of Attalos is one of the best-preserved ancient buildings in Athens. <strong>5:00 PM:</strong> Monastiraki flea market wander. Rooftop dinner at hotel or Strofi restaurant (Acropolis views from terrace).</div>
+          <div class="act-tags"><span class="at t-ath">Acropolis 8 AM</span><span class="at t-ath">Acropolis Museum</span><span class="at t-ath">Ancient Agora</span><span class="at t-grn">Excellent veg options</span></div>
+        </td>
+        <td>
+          <div class="bk-item">
+            <div class="bk-name">🎟 Acropolis Timed Entry — 8:00 AM <span class="urg-badge u-now">Book Today</span></div>
+            <div class="bk-price">€30/person · 5× = €150 (~$165)</div>
+            <a href="https://www.getyourguide.com/acropolis-l3775/acropolis-t453856/" target="_blank" class="bk-link">→ GetYourGuide (refundable)</a>
+            <a href="https://hhticket.gr" target="_blank" class="bk-link">→ Official Greek gov't site (non-refundable)</a>
+          </div>
+          <div class="bk-item" style="margin-top:8px">
+            <div class="bk-name">🎟 Private Guide — Acropolis + Agora (3–4 hrs) <span class="urg-badge u-week">This Month</span></div>
+            <div class="bk-price">~$280–380 for group (private, licensed archaeologist guide)</div>
+            <a href="https://www.viator.com/tours/Athens/Private-Tour-Athens-Half-Day-Sightseeing-Tour/d496-5027PRIVATEATHTOUR" target="_blank" class="bk-link">→ Viator private tour</a>
+            <a href="https://www.getyourguide.com/athens-l94/private-acropolis-tour-t63745/" target="_blank" class="bk-link">→ GetYourGuide private</a>
+          </div>
+          <div class="bk-item" style="margin-top:8px">
+            <div class="bk-name">🎟 Acropolis Museum (separate ticket) <span class="urg-badge u-month">April</span></div>
+            <div class="bk-price">€15/person · 5× = €75 (~$82) · Book at acropolis-museum.gr</div>
+            <a href="https://www.acropolis-museum.gr/en/content/tickets-booking" target="_blank" class="bk-link">→ acropolis-museum.gr</a>
+          </div>
+        </td>
+        <td><span style="font-family:'JetBrains Mono',monospace;font-size:12px">Hotel: incl.<br>Tickets+guide: ~$530<br>Food: ~$110<br>≈ $640+/day</span></td>
+      </tr>
+      <tr class="row-ath">
+        <td><div class="day-cell"><span class="day-num">Day 4</span><span class="day-date">Mon May 25 🗓</span><span class="day-dest-badge b-ath">Athens→Meteora</span></div></td>
+        <td>Athens → Delphi → Meteora (Drive day)</td>
+        <td>
+          <div class="act-title">Memorial Day — Pick Up Rental Car · Delphi Stopover · Arrive Meteora</div>
+          <div class="act-desc"><strong>8:30 AM:</strong> Pick up rental car at ATH airport or city center (Avis, Sixt). <strong>9:30 AM:</strong> Drive 3 hrs northwest toward Delphi. Stop at Delphi (UNESCO, 2 hrs) — Oracle of Apollo, ancient theatre, treasury buildings. One of the most powerful ancient sites in Greece — worth the stop even briefly. <strong>2:30 PM:</strong> Continue to Meteora (2.5 hrs). Arrive Kastraki by 5 PM. <strong>6:00 PM:</strong> First view of Meteora at sunset from Psaropetra viewpoint — a 10-minute drive, completely free. This view will stop conversation. The golden light on the rock pillars and monasteries is extraordinary. <em>No hiking needed for this moment.</em></div>
+          <div class="act-tags"><span class="at t-ath">Delphi stopover</span><span class="at t-met">Sunset at Meteora</span><span class="at t-grn">Memorial Day — no PTO</span></div>
+        </td>
+        <td rowspan="2">
+          <div class="bk-item">
+            <div class="bk-name">🏨 Hotel Doupiani House, Kastraki <span class="urg-badge u-now">Book Now</span></div>
+            <div class="bk-price">"Balcony of Meteora" — panoramic views from every room · Free breakfast included · Free parking · Only 0.7 miles from monasteries · Garden terrace overlooking rocks</div>
+            <a href="https://www.booking.com/hotel/gr/doupiani-house.html" target="_blank" class="bk-link met">→ booking.com</a>
+            <a href="https://www.doupianihouse.gr" target="_blank" class="bk-link met">→ Official site (often cheaper)</a>
+            <div class="bk-price">~$105–140/room/nt · 3 rooms × 2 nights = $630–840 incl. breakfast</div>
+          </div>
+          <div class="bk-item" style="margin-top:10px">
+            <div class="bk-name">Alternative: Tsikeli Boutique Hotel (adults, no pool)</div>
+            <a href="https://www.booking.com/hotel/gr/tsikeli-meteora.html" target="_blank" class="bk-link met">→ booking.com</a>
+            <div class="bk-price">Adults-only, stylish · ~$120/room/nt</div>
+          </div>
+        </td>
+        <td>
+          <div class="bk-item">
+            <div class="bk-name">🚗 Rental Car ATH — 5-day, 7-seat MPV <span class="urg-badge u-now">Book Now</span></div>
+            <div class="bk-price">Pick up ATH May 25 · Drop off ATH May 28 · ~€80–110/day</div>
+            <a href="https://www.sixt.com/car-rental/greece/athens/" target="_blank" class="bk-link">→ sixt.com Athens</a>
+            <a href="https://www.discovercars.com/greece/athens" target="_blank" class="bk-link">→ Discover Cars (compare)</a>
+          </div>
+          <div class="bk-item" style="margin-top:8px">
+            <div class="bk-name">🎟 Delphi Entrance (no advance booking needed)</div>
+            <div class="bk-price">€12/person · Buy at gate · Open 8 AM</div>
+          </div>
+        </td>
+        <td><span style="font-family:'JetBrains Mono',monospace;font-size:12px">Car: ~$110/day<br>Delphi: $66<br>Fuel: $30<br>Dinner: $80<br>≈ $290/day</span></td>
+      </tr>
+      <tr class="row-met">
+        <td><div class="day-cell"><span class="day-num">Day 5</span><span class="day-date">Tue May 26</span><span class="day-dest-badge b-met">Meteora</span></div></td>
+        <td>Meteora — Full Monastery Circuit</td>
+        <td>
+          <div class="act-title">⭐ Meteora Sunrise + Monastery Circuit (the highlight of mainland Greece)</div>
+          <div class="act-desc"><strong>6:30 AM:</strong> Drive to Holy Trinity sunrise viewpoint — one of the most photographed scenes in the world. Worth the early wake-up entirely. <strong>9:00 AM:</strong> Begin monastery circuit by car (drive between them — seniors can stay in the car or walk flat monastery courtyards while active adults do optional hiking trails between pinnacles). <strong>Must-visit:</strong> Grand Meteoro (largest, stunning frescoes) · Varlaam (extraordinary treasury of manuscripts) · Roussanou (nuns' monastery on the smallest rock — breathtaking approach) · Holy Trinity (most dramatically positioned — steps cut into the rock). Each monastery requires shoulders and knees covered — bring a wrap. Entry: €3/monastery. <strong>2:00 PM:</strong> Late lunch in Kastraki village. <strong>4:00 PM:</strong> Sunset at Meteora from the road viewpoints — hike-optional viewpoints just a 5-min walk from the car. <strong>Evening:</strong> Dinner at Taverna Meteoron or Gardenia (Kastraki) — extraordinary local food.</div>
+          <div class="act-tags"><span class="at t-met">Sunrise 6:30 AM</span><span class="at t-met">4 monasteries</span><span class="at t-grn">Senior accessible by car</span><span class="at t-met">UNESCO World Heritage</span></div>
+        </td>
+        <td>
+          <div class="bk-item">
+            <div class="bk-name">🎟 Monastery entries (pay at door)</div>
+            <div class="bk-price">€3 each · 4 monasteries · 5 people = €60 (~$66)</div>
+          </div>
+          <div class="bk-item" style="margin-top:8px">
+            <div class="bk-name">Optional: Guided Meteora e-bike / hiking tour <span class="urg-badge u-month">April</span></div>
+            <div class="bk-price">~$45–70/person for active adults · Seniors skip</div>
+            <a href="https://www.getyourguide.com/meteora-l3780/" target="_blank" class="bk-link met">→ GetYourGuide Meteora</a>
+          </div>
+        </td>
+        <td><span style="font-family:'JetBrains Mono',monospace;font-size:12px">Hotel: incl.<br>Monasteries: $66<br>Food: ~$100<br>≈ $170+/day</span></td>
+      </tr>
+
+      <!-- NAXOS -->
+      <tr class="row-section"><td colspan="6">🌊 NAXOS — CYCLADES BEACHES, KASTRO, PORTARA, MOUNTAIN VILLAGES</td></tr>
+      <tr class="row-nax">
+        <td><div class="day-cell"><span class="day-num">Day 6</span><span class="day-date">Wed May 27</span><span class="day-dest-badge b-nax">Athens→Naxos</span></div></td>
+        <td>Meteora → Athens → Naxos</td>
+        <td>
+          <div class="act-title">Drive Athens · Blue Star Ferry to Naxos</div>
+          <div class="act-desc"><strong>Morning:</strong> Drive Meteora → Athens airport (3.5 hrs). Drop off rental car at ATH. <strong>1:30 PM:</strong> Catch the Blue Star Ferries departure from Piraeus port to Naxos (~5.5 hrs, large car ferry — comfortable lounge seating, cafeteria, deck views). <strong>7:00 PM:</strong> Arrive Naxos port. The Portara (giant marble gateway, 530 BCE) is lit at dusk — visible immediately from the ferry as you arrive. Walk to it from the port in 5 minutes. <strong>Taxi or pre-arranged transfer to hotel.</strong> Light dinner in Naxos Town.</div>
+          <div class="act-tags"><span class="at t-nax">Ferry from Piraeus</span><span class="at t-nax">Portara at sunset</span></div>
+        </td>
+        <td rowspan="3">
+          <div class="bk-item">
+            <div class="bk-name">🏨 Naxos Magic Village <span class="urg-badge u-now">Book Now</span></div>
+            <div class="bk-price">Hotel + studios · Pool · 5 min walk from Plaka beach · Excellent breakfast · Rental scooters on site · Very family-friendly · Near village tavernas</div>
+            <a href="https://www.booking.com/hotel/gr/naxos-magic-village.html" target="_blank" class="bk-link nax">→ booking.com</a>
+            <div class="bk-price">~$120–160/room/nt · 3 rooms × 3 nights = $1,080–1,440</div>
+          </div>
+          <div class="bk-item" style="margin-top:10px">
+            <div class="bk-name">Alternative: Naxos Kalimera Hotel (Agios Prokopios beach) <span class="urg-badge u-week">Soon</span></div>
+            <a href="https://www.booking.com/hotel/gr/kalimera-naxos.html" target="_blank" class="bk-link nax">→ booking.com</a>
+            <div class="bk-price">~$100–140/room/nt · Beachfront · Pool</div>
+          </div>
+          <div class="bk-item" style="margin-top:10px">
+            <div class="bk-name">Splurge: Kavos Naxos Boutique Hotel</div>
+            <a href="https://www.booking.com/hotel/gr/kavos-naxos-boutique.html" target="_blank" class="bk-link nax">→ booking.com</a>
+            <div class="bk-price">~$200–280/room/nt · Adults boutique · Pool · Sea views · Best on the island</div>
+          </div>
+        </td>
+        <td>
+          <div class="bk-item">
+            <div class="bk-name">🚢 Blue Star Ferries Piraeus→Naxos <span class="urg-badge u-week">Book This Month</span></div>
+            <div class="bk-price">5h 30m · Economy cabin or deck lounge · ~€35–55/person</div>
+            <a href="https://www.bluestarferries.com" target="_blank" class="bk-link nax">→ bluestarferries.com</a>
+            <a href="https://www.ferryhopper.com/en#/" target="_blank" class="bk-link nax">→ Ferryhopper (compare)</a>
+          </div>
+          <div class="bk-item" style="margin-top:8px">
+            <div class="bk-name">Alternative: Fly ATH→JNX (Naxos airport) <span class="urg-badge u-week">faster option</span></div>
+            <div class="bk-price">~35 min · Sky Express or Olympic Air · ~€80–120/person</div>
+            <a href="https://www.skyexpress.gr" target="_blank" class="bk-link nax">→ skyexpress.gr</a>
+          </div>
+        </td>
+        <td><span style="font-family:'JetBrains Mono',monospace;font-size:12px">Car drop: incl.<br>Ferry: ~$250<br>Dinner: $80<br>≈ $330+/day</span></td>
+      </tr>
+      <tr class="row-nax">
+        <td><div class="day-cell"><span class="day-num">Day 7</span><span class="day-date">Thu May 28</span><span class="day-dest-badge b-nax">Naxos</span></div></td>
+        <td>Naxos — Portara, Kastro, Plaka Beach</td>
+        <td>
+          <div class="act-title">⭐ Naxos Town Morning · Beach Afternoon</div>
+          <div class="act-desc"><strong>Morning:</strong> Naxos Town on foot. Portara (marble temple gateway, Apollo, 530 BCE) is free and a 5-min flat walk from the port — extraordinary. Then climb into the Venetian Kastro (medieval walled hilltop settlement) — narrow marble alleys, the Catholic Cathedral, Archaeological Museum of Naxos (small but excellent; €4/person). Walk the main port promenade. <strong>Lunch at a harbour taverna.</strong> <strong>Afternoon:</strong> Drive to Plaka Beach (6km, 10 min from town) — one of the finest beaches in Greece. 8km of white sand, calm shallow turquoise water, backed by dunes. Perfect for the seniors. Rent sunbeds (~€8/pair). <strong>Sunset drinks:</strong> Return to Naxos Town; Portara is spectacular at golden hour. Local wine at a harbour bar.</div>
+          <div class="act-tags"><span class="at t-nax">Portara (free)</span><span class="at t-nax">Kastro walk</span><span class="at t-nax">Plaka Beach</span><span class="at t-grn">Multiple veg tavernas</span></div>
+        </td>
+        <td>
+          <div class="bk-item">
+            <div class="bk-name">🚗 Rent car/scooter on Naxos <span class="urg-badge u-month">April</span></div>
+            <div class="bk-price">1 car (€45/day) + 2 scooters (€25/day each) or 1 large van (€80/day)</div>
+            <a href="https://www.naxoscar.gr" target="_blank" class="bk-link nax">→ naxoscar.gr</a>
+          </div>
+          <div class="bk-item" style="margin-top:8px">
+            <div class="bk-name">🎟 Archaeological Museum of Naxos Town</div>
+            <div class="bk-price">€4/person · No advance booking · Walk-in</div>
+          </div>
+        </td>
+        <td><span style="font-family:'JetBrains Mono',monospace;font-size:12px">Hotel: $360–480<br>Beach+food: ~$150<br>Car: ~$80<br>≈ $590–710/day</span></td>
+      </tr>
+      <tr class="row-nax">
+        <td><div class="day-cell"><span class="day-num">Day 8</span><span class="day-date">Fri May 29</span><span class="day-dest-badge b-nax">Naxos</span></div></td>
+        <td>Naxos — Mountain Villages + Temple of Demeter</td>
+        <td>
+          <div class="act-title">Marble Villages + Ancient Temple + Sunset Sailing</div>
+          <div class="act-desc"><strong>Morning:</strong> Drive into the Naxian interior. <strong>Temple of Demeter</strong> (Sangri, 530 BCE) — largely unknown, rarely crowded, extraordinary marble temple in a field. €4/person. <strong>Apeiranthos village</strong> — marble-paved streets, entirely marble-built, locals still speak an archaic dialect; best coffee in Greece in the small square cafés. <strong>Filoti</strong> — larger mountain village under Mt. Zeus; good lunch stop. Drive back via Halki village (best bakery on the island). <strong>Afternoon:</strong> Return to Plaka Beach or relax at hotel pool. <strong>Evening Option (⭐ recommended):</strong> Sunset sailing/catamaran cruise from Naxos port — sail toward Paros and Koufonisia in the golden hour. Some operators include a snorkel stop and dinner onboard (~$80–100/person, 4 hrs). Book in advance.</div>
+          <div class="act-tags"><span class="at t-nax">Temple of Demeter</span><span class="at t-nax">Marble villages</span><span class="at t-nax">Sunset catamaran</span></div>
+        </td>
+        <td>
+          <div class="bk-item">
+            <div class="bk-name">⛵ Sunset Catamaran Cruise from Naxos <span class="urg-badge u-week">Book This Month</span></div>
+            <div class="bk-price">~$80–100/person · 4–5 hours · 5× = $400–500 · Includes dinner/snacks/wine</div>
+            <a href="https://www.viator.com/Naxos/d4448-ttd" target="_blank" class="bk-link nax">→ Viator Naxos</a>
+            <a href="https://www.getyourguide.com/naxos-l3781/" target="_blank" class="bk-link nax">→ GetYourGuide Naxos</a>
+          </div>
+          <div class="bk-item" style="margin-top:8px">
+            <div class="bk-name">🎟 Temple of Demeter, Sangri</div>
+            <div class="bk-price">€4/person · No advance booking needed</div>
+          </div>
+        </td>
+        <td><span style="font-family:'JetBrains Mono',monospace;font-size:12px">Hotel: incl.<br>Catamaran: $500<br>Food+car: $130<br>≈ $630+/day</span></td>
+      </tr>
+
+      <!-- CRETE -->
+      <tr class="row-section"><td colspan="6">🏺 CRETE — KNOSSOS, CHANIA, ELAFONISSI, SAMARIA</td></tr>
+      <tr class="row-crt">
+        <td><div class="day-cell"><span class="day-num">Day 9</span><span class="day-date">Sat May 30</span><span class="day-dest-badge b-crt">Naxos→Crete</span></div></td>
+        <td>Naxos → Heraklion, Crete</td>
+        <td>
+          <div class="act-title">Morning Flight Naxos → Crete · Heraklion Archaeological Museum</div>
+          <div class="act-desc"><strong>Morning flight</strong> JNX→HER (Heraklion, ~1 hr via Athens connection, or direct Aegean Air in season). <strong>Early afternoon:</strong> Check in near Heraklion or Chania. <strong>2:30 PM:</strong> Heraklion Archaeological Museum — the finest collection of Minoan artifacts on Earth. This museum genuinely changes your understanding of European history. The Minoans had indoor plumbing, elaborate palace complexes, sophisticated art, and a written language 1,000 years before classical Greece. Allow 2.5 hours. <strong>Evening:</strong> Explore Heraklion's Lions Square (Morosini Fountain), the Venetian Loggia, and the 16th-century walls. Dinner at a harbour taverna.</div>
+          <div class="act-tags"><span class="at t-crt">Heraklion Museum</span><span class="at t-crt">Minoan civilization</span><span class="at t-grn">Cretan cuisine = best veg</span></div>
+        </td>
+        <td rowspan="3">
+          <div class="bk-item">
+            <div class="bk-name">🏨 Option A: Kapsaliana Village Hotel (near Rethymno) <span class="urg-badge u-now">Book Now</span></div>
+            <div class="bk-price">Restored Venetian village complex · Possibly best hotel in Crete · Olive grove · Pool · Extraordinarily atmospheric · ~$200–300/room/nt</div>
+            <a href="https://www.booking.com/hotel/gr/kapsaliana-village-hotel.html" target="_blank" class="bk-link crt">→ booking.com</a>
+          </div>
+          <div class="bk-item" style="margin-top:10px">
+            <div class="bk-name">🏨 Option B: Imaret (Chania area) — Minaret-converted Ottoman mansion</div>
+            <a href="https://www.booking.com/hotel/gr/imaret-kavala.html" target="_blank" class="bk-link crt">→ booking.com</a>
+            <div class="bk-price">Atmospheric · Central Chania · ~$140–200/room/nt</div>
+          </div>
+          <div class="bk-item" style="margin-top:10px">
+            <div class="bk-name">🏨 Option C: Minas Hotel (Heraklion) — if staying in east first</div>
+            <a href="https://www.booking.com/hotel/gr/minas.html" target="_blank" class="bk-link crt">→ booking.com</a>
+            <div class="bk-price">Central, clean, reliable · ~$90–130/room/nt</div>
+          </div>
+          <div style="margin-top:10px;font-size:11px;color:var(--muted)"><strong>Strategy:</strong> Base in Rethymno (central) for all 3 nights — 45 min to Heraklion/Knossos, 45 min to Chania/Elafonissi. Avoids packing and moving twice. Kapsaliana Village Hotel is the strongest single pick for the full group.</div>
+        </td>
+        <td>
+          <div class="bk-item">
+            <div class="bk-name">✈ Naxos→Crete (JNX→HER or JNX→CHQ) <span class="urg-badge u-week">Book This Month</span></div>
+            <div class="bk-price">~€70–120/person · Aegean Air or Olympic Air · 1–2 hrs depending on route</div>
+            <a href="https://en.aegeanair.com" target="_blank" class="bk-link crt">→ aegeanair.com</a>
+            <a href="https://www.olympicair.com" target="_blank" class="bk-link crt">→ olympicair.com</a>
+          </div>
+          <div class="bk-item" style="margin-top:8px">
+            <div class="bk-name">🚗 Rental Car Heraklion Airport <span class="urg-badge u-week">Book This Month</span></div>
+            <div class="bk-price">3 days · 7-seat MPV · ~€60–85/day · Drop at HER or CHQ</div>
+            <a href="https://www.europcar.gr" target="_blank" class="bk-link crt">→ europcar.gr</a>
+            <a href="https://www.discovercars.com/greece/crete" target="_blank" class="bk-link crt">→ Discover Cars Crete</a>
+          </div>
+          <div class="bk-item" style="margin-top:8px">
+            <div class="bk-name">🎟 Heraklion Archaeological Museum <span class="urg-badge u-month">April</span></div>
+            <div class="bk-price">€15/person · 5× = €75 (~$82) · Can buy at door but book online to save queue time</div>
+            <a href="https://heraklionmuseum.gr" target="_blank" class="bk-link crt">→ heraklionmuseum.gr</a>
+          </div>
+        </td>
+        <td><span style="font-family:'JetBrains Mono',monospace;font-size:12px">Flight: ~$500<br>Car: $85<br>Museum: $82<br>Dinner: $90<br>≈ $757+/day</span></td>
+      </tr>
+      <tr class="row-crt">
+        <td><div class="day-cell"><span class="day-num">Day 10</span><span class="day-date">Sun May 31</span><span class="day-dest-badge b-crt">Crete</span></div></td>
+        <td>Knossos + Chania · Split-Activity Day</td>
+        <td>
+          <div class="act-title">⭐ Knossos Palace · Chania Venetian Harbour</div>
+          <div class="act-desc"><strong>8:00 AM:</strong> Arrive Knossos Palace when gates open — before the tour bus crowds arrive. One of the most important archaeological sites in the world; a Bronze Age palace complex active from 1,700–1,400 BCE. The throne room is the oldest in Europe still in its original position. Frescoes of bull-leaping athletes, dolphins, priestesses. Allow 2 hours with a guide. <strong>11:30 AM:</strong> Drive 1.5 hrs west to <strong>Chania</strong>. <strong>Lunch in the Venetian harbour</strong> — one of the most beautiful restaurant settings in Greece; waterfront tables with the 16th-century Venetian lighthouse and the mosque silhouetted against the Aegean. Afternoon: <strong>Chania Old Town</strong> — covered market, leather-worker street, Firkas Venetian fortress, Maritime Museum. <strong>Optional split:</strong> Active adults can visit the Samaria Gorge trailhead at Omalos (1 hr from Chania) for a shorter 5km northern section while seniors explore Chania. <strong>Evening:</strong> Sunset from the Chania lighthouse. Dinner at Tamam restaurant (Chania's most beloved; vegetarian-heavy menu in a restored hammam). Book Tamam in advance.</div>
+          <div class="act-tags"><span class="at t-crt">Knossos 8 AM</span><span class="at t-crt">Chania harbour</span><span class="at t-grn">Tamam restaurant (veg)</span><span class="at t-crt">Split-activity option</span></div>
+        </td>
+        <td>
+          <div class="bk-item">
+            <div class="bk-name">🎟 Knossos Palace + Licensed Guide <span class="urg-badge u-week">Book This Month</span></div>
+            <div class="bk-price">Entry €20/person · Private guide adds ~$200–280 for group (recommended: transforms the experience) · Entire group guided = total ~$380–480</div>
+            <a href="https://www.viator.com/tours/Heraklion/Skip-the-Line-Knossos-Palace-Tour-with-Licensed-Guide/d5397-5397KNOSSOSGD" target="_blank" class="bk-link crt">→ Viator Knossos guide</a>
+            <a href="https://hhticket.gr" target="_blank" class="bk-link crt">→ Official tickets (hhticket.gr)</a>
+          </div>
+          <div class="bk-item" style="margin-top:8px">
+            <div class="bk-name">🍽 Tamam Restaurant, Chania <span class="urg-badge u-week">Call to Reserve</span></div>
+            <div class="bk-price">Restored hammam · Vegetarian-heavy Cretan menu · €25–40pp</div>
+            <a href="https://www.tamamrestaurant.com" target="_blank" class="bk-link crt">→ tamamrestaurant.com</a>
+          </div>
+        </td>
+        <td><span style="font-family:'JetBrains Mono',monospace;font-size:12px">Hotel: $480–900<br>Knossos guide: $480<br>Tamam dinner: $175<br>≈ $1,135+/day</span></td>
+      </tr>
+      <tr class="row-crt">
+        <td><div class="day-cell"><span class="day-num">Day 11</span><span class="day-date">Mon Jun 1 🗓</span><span class="day-dest-badge b-crt">Crete→Home</span></div></td>
+        <td>Elafonissi Beach → HER → ATH → EWR</td>
+        <td>
+          <div class="act-title">⭐ Elafonissi Pink Beach · Late Departure</div>
+          <div class="act-desc"><strong>7:00 AM:</strong> Drive to Elafonissi (1.5 hrs from Rethymno or Chania) — arrive before tour buses. Pink sand from crushed red coral mixed with white. Shallow lagoon with turquoise water; sandbar connects the islet. Zero physical challenge — flat sand, shallow water, spectacular. Perfect final morning for the seniors. <strong>10:00 AM:</strong> Drive back to HER airport (2.5 hrs). <strong>1:00 PM:</strong> Check in for afternoon flight. <strong>Afternoon:</strong> Fly HER→ATH (~45 min) then ATH→EWR on evening flight (Emirates or United). Arrive EWR Monday night — Memorial Day means no work Tuesday is an option, or you've already used Memorial Day on Day 4. Either way, the trip lands you home before Tuesday work.</div>
+          <div class="act-tags"><span class="at t-crt">Elafonissi sunrise</span><span class="at t-crt">Pink sand lagoon</span><span class="at t-crt">HER→ATH→EWR return</span></div>
+        </td>
+        <td><div class="bk-name">Check out hotel · Leave bags at front desk · Pick up after Elafonissi</div></td>
+        <td>
+          <div class="bk-item">
+            <div class="bk-name">✈ Return: HER→ATH→EWR <span class="urg-badge u-now">Book Same Time as Outbound</span></div>
+            <div class="bk-price">Book as open-jaw (EWR→ATH outbound / HER→ATH→EWR return) · Aegean HER→ATH ~€60–80 + ATH→EWR Emirates/United ~$480–680</div>
+            <a href="https://en.aegeanair.com" target="_blank" class="bk-link crt">→ aegeanair.com HER→ATH</a>
+            <a href="https://www.emirates.com" target="_blank" class="bk-link crt">→ Emirates ATH→EWR</a>
+          </div>
+          <div class="bk-item" style="margin-top:8px">
+            <div class="bk-name">Car return at HER or CHQ airport <span class="urg-badge u-week">Confirm with Rental Co.</span></div>
+            <div class="bk-price">Confirm one-way drop fee if different to pickup airport · Usually €0–25</div>
+          </div>
+        </td>
+        <td><span style="font-family:'JetBrains Mono',monospace;font-size:12px">Flight home: incl. in RT<br>Car return: incl.<br>Lunch+airport: $100<br>≈ $100+/day</span></td>
+      </tr>
+
+    </tbody>
+  </table>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- EXTRA CONTEXT                               -->
+<!-- ═══════════════════════════════════════════ -->
+<section class="section" id="context">
+<div class="wrap">
+  <div class="sec-eyebrow">Section 05 — Extra Context</div>
+  <h2 class="sec-title">Critical Context You Should Know</h2>
+  <p class="sec-sub">Unasked-for but important — the kind of local knowledge that prevents problems and unlocks experiences.</p>
+
+  <div class="ctx-grid">
+    <div class="ctx">
+      <div class="ctx-icon">🎫</div>
+      <div class="ctx-title">Acropolis Tickets: A Real Trap to Avoid</div>
+      <div class="ctx-body">
+        The mandatory timed entry system was introduced in 2024, requiring advance planning and specific time slot selection. Your ticket is valid from 15 minutes before to 15 minutes after your chosen slot — they're strict about this. Combination tickets were discontinued in April 2025 — each Athens site now requires separate admission. The south entrance near the Acropolis Museum has significantly shorter queues than the main entrance. <strong>Book through GetYourGuide</strong> (refundable) rather than the official government site (non-refundable, hard to navigate).
+      </div>
+    </div>
+    <div class="ctx">
+      <div class="ctx-icon">🧭</div>
+      <div class="ctx-title">Meteora: Kastraki vs. Kalambaka</div>
+      <div class="ctx-body">
+        If charm is what you're after, Kastraki wins hands-down. Quaint, red-roofed buildings line twisty lanes here, winding up through leafy foothills to the monasteries. Kalambaka is more of a real town with more services but less atmosphere. <strong>Stay in Kastraki.</strong> The Doupiani House is nicknamed "the balcony of Meteora" for good reason — all rooms face the rock formations directly. Its covered outdoor terrace is where you'll have your morning coffee looking at monasteries. No other hotel in Greece matches this specific experience.
+      </div>
+    </div>
+    <div class="ctx">
+      <div class="ctx-icon">⛵</div>
+      <div class="ctx-title">Ferry vs. Flight to Naxos — What to Choose</div>
+      <div class="ctx-body">
+        The ferry from Piraeus is genuinely enjoyable — large Blue Star boats with deck space, cafeterias, comfortable seating, and extraordinary views of the Cyclades approach. For a group who hasn't done Greek ferry travel, this IS the experience and worth the 5.5 hours. However: if anyone gets seasick easily, the Aegean can be choppy. The domestic flight (35 min, ~€80/person) is practical. <strong>Recommendation:</strong> Take the ferry going TO Naxos (enjoy the journey), and fly back FROM Crete (efficiency). That's the ideal combination.
+      </div>
+    </div>
+    <div class="ctx">
+      <div class="ctx-icon">🏛️</div>
+      <div class="ctx-title">Knossos: The Case for a Licensed Guide</div>
+      <div class="ctx-body">
+        Knossos without a guide is confusing concrete reconstructions and faded signage. <strong>With a licensed archaeologist guide, it becomes one of the most extraordinary experiences in Greece</strong> — the throne room, the bull-leaping frescoes, the sophisticated drainage systems, the queen's bathroom. The Minoans were 1,500 years ahead of the classical Greeks in architectural sophistication. A licensed guide hired on-site or pre-booked through Viator/GetYourGuide transforms this from "impressive ruins" to "the moment your understanding of ancient civilization shifts permanently." Budget $200–300 for a private guide for the group — it's worth every cent.
+      </div>
+    </div>
+    <div class="ctx">
+      <div class="ctx-icon">👴</div>
+      <div class="ctx-title">Senior Accessibility — Honest Assessment</div>
+      <div class="ctx-body">
+        <strong>Athens:</strong> Cobblestones in Plaka and the Acropolis path are uneven — good walking shoes with grip are essential. The Acropolis has a glass lift operating from the North Slope entrance to Parthenon level for visitors with mobility needs. <strong>Meteora:</strong> The monasteries require some steps, but all can be approached by car and senior-appropriate viewpoints exist within a 2-minute flat walk. <strong>Naxos:</strong> Entirely flat port area, beaches are flat sand. <strong>Crete:</strong> Knossos is flat gravel paths, Elafonissi is flat sand. Chania Old Town has some cobblestones but nothing steep. Overall: this route is genuinely excellent for fit 67-year-olds.
+      </div>
+    </div>
+    <div class="ctx">
+      <div class="ctx-icon">💳</div>
+      <div class="ctx-title">Money: Cash Still Matters in Greece</div>
+      <div class="ctx-body">
+        Unlike Iceland, <strong>Greece still uses cash frequently</strong> — especially in village tavernas, small shops, monastery entrances, and rural areas. Carry €50–100 in small bills at all times. ATMs are available in all towns but can run out of cash on busy summer weekends (especially on islands). Withdraw before leaving Athens. Credit cards are accepted in tourist-area hotels and larger restaurants; everywhere else, assume cash. Note: a "tourist tax" of €0.50–4/room/night is increasingly common in Greek hotels — often cash-only at checkout.
+      </div>
+    </div>
+    <div class="ctx">
+      <div class="ctx-icon">🎭</div>
+      <div class="ctx-title">Dress Code at Monasteries</div>
+      <div class="ctx-body">
+        All Meteora monasteries and Cretan churches require: <strong>shoulders covered</strong> (no sleeveless shirts), <strong>knees covered</strong> (no shorts — long pants or skirts below the knee). Many monasteries lend wraps at the entrance, but they're unpleasant to wear. Pack a lightweight linen long-sleeve shirt and a wrap skirt or lightweight pants that pack to nothing. This applies to all genders. Being turned away at the gate after the drive up is a common and easily avoided frustration.
+      </div>
+    </div>
+    <div class="ctx">
+      <div class="ctx-icon">⚠️</div>
+      <div class="ctx-title">US State Dept Advisory: Level 2 Greece — What It Actually Means</div>
+      <div class="ctx-body">
+        Greece's Level 2 "Increased Caution" designation is primarily due to <strong>political demonstrations in Athens city center</strong> (Syntagma Square specifically), occasional strikes, and petty theft in crowded tourist areas. This is not a meaningful safety concern for your trip. Meteora, Naxos, and Crete are effectively Level 1 in practice — extremely low crime. In Athens: keep valuables secure on the metro (Line 2 to the Acropolis is a pickpocket target), use a money belt or zipped inner pocket in Monastiraki flea market area. Nothing alarming — just standard European city travel awareness.
+      </div>
+    </div>
+    <div class="ctx">
+      <div class="ctx-icon">🌡️</div>
+      <div class="ctx-title">Weather in Late May — What to Pack</div>
+      <div class="ctx-body">
+        <strong>Athens:</strong> 22–27°C (72–81°F), 8% chance of rain. Sunny, warm, low humidity. <strong>Meteora:</strong> 18–24°C (64–75°F), slightly cooler at altitude. Can be windy at viewpoints — bring a light layer for the early-morning sunrise. <strong>Naxos:</strong> 21–25°C (70–77°F), sea temperature 19–21°C (perfectly swimmable for fit people). Light Aegean breeze keeps it comfortable. <strong>Crete:</strong> 22–26°C (72–79°F), warmest of the four stops. Pack: light summer clothing, one warm layer, comfortable walking shoes with grip (cobblestones), sun hat, SPF 50+ sunscreen (Mediterranean UV is intense even in May), a light shawl for monastery visits.
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- VEGETARIAN FOOD                             -->
+<!-- ═══════════════════════════════════════════ -->
+<section class="section" id="food">
+<div class="wrap">
+  <div class="sec-eyebrow">Section 06 — Food</div>
+  <h2 class="sec-title">Vegetarian Guide — Specific Restaurants & Dishes by Stop</h2>
+  <p class="sec-sub">Greece is one of the world's best destinations for vegetarians. This is not an afterthought — the entire culinary tradition is built around vegetables, legumes, and olive oil. Your 2 vegetarians will eat extraordinarily well throughout.</p>
+
+  <div class="veg-row">
+    <div class="vr">
+      <div class="vr-dest">Athens</div>
+      <div class="vr-title">Best Vegetarian Restaurants</div>
+      <div class="vr-body">
+        <strong>Avocado:</strong> 100% vegetarian/vegan café, creative menu, central. <strong>Mama Tierra:</strong> Organic vegetarian, warm atmosphere near Monastiraki. <strong>Strofi:</strong> Traditional mezze on the Acropolis slope — gigantes, tirokafteri, spanakopita, all naturally vegetarian. <strong>Grocery tip:</strong> Central Market (Varvakios Agora) — extraordinary produce, olives, cheese, honey. The group can assemble a spectacular picnic breakfast from there.
+      </div>
+    </div>
+    <div class="vr">
+      <div class="vr-dest">Meteora / Kastraki</div>
+      <div class="vr-title">Local Taverna Dishes</div>
+      <div class="vr-body">
+        <strong>Gardenia Taverna (Kastraki):</strong> Family-run, superb local food, very vegetarian-friendly. The vegetable moussaka here is exceptional. <strong>Taverna Meteoron (Kalambaka):</strong> Larger, reliable, good Greek standards. <strong>Order:</strong> Gigantes plaki, tirokafteri, revithokeftedes (chickpea fritters), horiatiki salad, spanakopita, briam (oven-baked summer vegetables). Every single one of these is naturally vegetarian and remarkable in this region.
+      </div>
+    </div>
+    <div class="vr">
+      <div class="vr-dest">Naxos</div>
+      <div class="vr-title">Naxian Vegetarian Specialties</div>
+      <div class="vr-body">
+        Naxos is famous for two things: <strong>Naxian potatoes</strong> (a Protected Designation of Origin product — earthy, extraordinary, roasted simply with herbs) and <strong>local cheeses</strong> (graviera, arseniko, white cream cheese — all vegetarian). <strong>Scirocco Restaurant (Naxos Town):</strong> Creative, excellent. <strong>To Ellinikon:</strong> Traditional Greek mezze in the Kastro. <strong>Kavos Bar Restaurant:</strong> Best views, good mezze. The catamaran dinner cruise also typically includes vegetarian options — confirm when booking.
+      </div>
+    </div>
+    <div class="vr">
+      <div class="vr-dest">Crete</div>
+      <div class="vr-title">The Blue Zone Diet</div>
+      <div class="vr-body">
+        Cretan cuisine is one of the world's healthiest diets and almost entirely plant-based by tradition. <strong>Tamam Restaurant (Chania):</strong> Pre-book — vegetarian-heavy menu in a restored hammam; one of the best meals in Greece. <strong>Dishes:</strong> Dakos (Cretan rusk with tomato and mizithra cheese), staka (whipped cream cheese), wild greens (horta) with olive oil and lemon, gigantes, revithada. <strong>Heraklion market:</strong> Stop before Knossos for local cheese, thyme honey, and olive oil to bring home.
+      </div>
+    </div>
+  </div>
+
+  <div class="note n-grn" style="margin-top:20px">
+    <strong>Useful Greek phrases for your vegetarians:</strong> "Είμαι χορτοφάγος" (Eimai hortofagos) = "I am vegetarian." "Χωρίς κρέας" (Horis kreas) = "Without meat." "Έχετε χορτοφαγικά πιάτα;" (Ehete hortofagika piata?) = "Do you have vegetarian dishes?" In practice, every Greek taverna understands "no meat" — and the mezze tradition means half the menu is naturally vegetarian regardless. Your vegetarians will not struggle once.
+  </div>
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- COSTS                                       -->
+<!-- ═══════════════════════════════════════════ -->
+<section class="section" id="costs">
+<div class="wrap">
+  <div class="sec-eyebrow">Section 07 — Finances</div>
+  <h2 class="sec-title">Full Cost Estimate — 5 People, 11 Days</h2>
+  <p class="sec-sub">Line-item breakdown with low and high ranges. Mid-range is most likely. All figures in USD.</p>
+
+  <div class="cost-grid">
+    <div class="cost-block">
+      <div class="cb-header" style="color:var(--ath2);background:var(--athbg);border-bottom-color:var(--athbrd)">✈ Flights & Transfers</div>
+      <div class="cost-row"><span class="cr-label">5× RT economy EWR↔ATH (Emirates, ~$580 avg)</span><span class="cr-val">$2,900</span></div>
+      <div class="cost-row"><span class="cr-label">Premium economy upgrade 2 seniors (optional)</span><span class="cr-val">$800–1,200</span></div>
+      <div class="cost-row"><span class="cr-label">Domestic Naxos→Crete (5× ~$90)</span><span class="cr-val">$450</span></div>
+      <div class="cost-row"><span class="cr-label">Athens airport metro + Naxos/Crete taxis</span><span class="cr-val">$200</span></div>
+      <div class="cost-total"><span>Total Flights</span><span class="ct-num" style="color:var(--ath2)">$4,350–5,750</span></div>
+    </div>
+    <div class="cost-block">
+      <div class="cb-header" style="color:var(--met2);background:var(--metbg);border-bottom-color:var(--metbrd)">🚗 Ground Transport</div>
+      <div class="cost-row"><span class="cr-label">Rental car mainland (3 days Athens→Meteora, ~€90/day)</span><span class="cr-val">$295</span></div>
+      <div class="cost-row"><span class="cr-label">Rental car Crete (3 days, ~€75/day)</span><span class="cr-val">$245</span></div>
+      <div class="cost-row"><span class="cr-label">Ferry Piraeus→Naxos (5× ~€45)</span><span class="cr-val">$245</span></div>
+      <div class="cost-row"><span class="cr-label">Naxos car/scooter rental (2 days)</span><span class="cr-val">$150</span></div>
+      <div class="cost-row"><span class="cr-label">Fuel, parking, tolls</span><span class="cr-val">$180</span></div>
+      <div class="cost-total"><span>Total Transport</span><span class="ct-num" style="color:var(--met2)">$1,115</span></div>
+    </div>
+    <div class="cost-block">
+      <div class="cb-header" style="color:var(--nax2);background:var(--naxbg);border-bottom-color:var(--naxbrd)">🏨 Accommodation (3 rooms)</div>
+      <div class="cost-row"><span class="cr-label">Athens: Electra Palace (2 nights × 3 rooms × $220)</span><span class="cr-val">$1,320</span></div>
+      <div class="cost-row"><span class="cr-label">Meteora: Doupiani House (2 nights × 3 rooms × $120)</span><span class="cr-val">$720</span></div>
+      <div class="cost-row"><span class="cr-label">Naxos: Naxos Magic Village (3 nights × 3 rooms × $140)</span><span class="cr-val">$1,260</span></div>
+      <div class="cost-row"><span class="cr-label">Crete: Kapsaliana Village Hotel (3 nights × 3 rooms × $240)</span><span class="cr-val">$2,160</span></div>
+      <div class="cost-total"><span>Total Hotels</span><span class="ct-num" style="color:var(--nax2)">$5,460</span></div>
+    </div>
+    <div class="cost-block">
+      <div class="cb-header" style="color:var(--crt2);background:var(--crtbg);border-bottom-color:var(--crtbrd)">🎟 Activities & Tours</div>
+      <div class="cost-row"><span class="cr-label">Acropolis timed entry (5× €30)</span><span class="cr-val">$165</span></div>
+      <div class="cost-row"><span class="cr-label">Private guide Athens — Acropolis + Agora</span><span class="cr-val">$320</span></div>
+      <div class="cost-row"><span class="cr-label">Acropolis Museum (5× €15)</span><span class="cr-val">$82</span></div>
+      <div class="cost-row"><span class="cr-label">Delphi entry (5× €12)</span><span class="cr-val">$66</span></div>
+      <div class="cost-row"><span class="cr-label">Meteora monastery entries (4 monasteries × 5× €3)</span><span class="cr-val">$66</span></div>
+      <div class="cost-row"><span class="cr-label">Naxos sunset catamaran (5× $90)</span><span class="cr-val">$450</span></div>
+      <div class="cost-row"><span class="cr-label">Heraklion Archaeological Museum (5× €15)</span><span class="cr-val">$82</span></div>
+      <div class="cost-row"><span class="cr-label">Knossos + private guide</span><span class="cr-val">$380</span></div>
+      <div class="cost-row"><span class="cr-label">Misc: Naxos museum, sunbeds, Chania sites</span><span class="cr-val">$150</span></div>
+      <div class="cost-total"><span>Total Activities</span><span class="ct-num" style="color:var(--crt2)">$1,761</span></div>
+    </div>
+    <div class="cost-block">
+      <div class="cb-header">🍽 Food (5 people · 10 days)</div>
+      <div class="cost-row"><span class="cr-label">Dinners (9 evenings × avg $95 group)</span><span class="cr-val">$855</span></div>
+      <div class="cost-row"><span class="cr-label">Lunches (9 × avg $60)</span><span class="cr-val">$540</span></div>
+      <div class="cost-row"><span class="cr-label">Breakfasts (incl. at Meteora + some hotels; avg $35/day)</span><span class="cr-val">$315</span></div>
+      <div class="cost-row"><span class="cr-label">Coffees, snacks, market purchases</span><span class="cr-val">$200</span></div>
+      <div class="cost-total"><span>Total Food</span><span class="ct-num">$1,910</span></div>
+    </div>
+    <div class="cost-block">
+      <div class="cb-header">📦 Miscellaneous</div>
+      <div class="cost-row"><span class="cr-label">Travel insurance (comprehensive, 5 pax)</span><span class="cr-val">$600</span></div>
+      <div class="cost-row"><span class="cr-label">Greek SIM cards or Airalo eSIM (5 phones)</span><span class="cr-val">$75</span></div>
+      <div class="cost-row"><span class="cr-label">Tips (drivers, guides, restaurants)</span><span class="cr-val">$200</span></div>
+      <div class="cost-row"><span class="cr-label">Souvenirs (Naxian cheese, olive oil, crafts)</span><span class="cr-val">$250</span></div>
+      <div class="cost-row"><span class="cr-label">Tourist tax (hotel levy, est.)</span><span class="cr-val">$80</span></div>
+      <div class="cost-total"><span>Total Misc</span><span class="ct-num">$1,205</span></div>
+    </div>
+  </div>
+
+  <div style="background:var(--text);color:#fff;border-radius:var(--r);padding:24px 28px;margin-top:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px">
+    <div>
+      <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:4px">Total Trip Estimate · 5 People · 11 Days</div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:36px;font-weight:600;color:#f5d48a">$15,801</div>
+      <div style="font-size:13px;color:rgba(255,255,255,.6)">Range: $13,800–$18,500 depending on flight class + hotel tier chosen</div>
+    </div>
+    <div style="text-align:right">
+      <div style="font-size:11px;color:rgba(255,255,255,.5);margin-bottom:4px">Per Person</div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:24px;color:#a8d8b0">~$3,160</div>
+      <div style="font-size:12px;color:rgba(255,255,255,.5)">Economy flights + mid-range hotels</div>
+    </div>
+  </div>
+
+  <div class="note n-grn" style="margin-top:16px">
+    <strong>💡 Where to save $2,000+ without losing quality:</strong> (1) Skip Kapsaliana and use a mid-range Rethymno hotel instead (save $600). (2) Skip the Athens private guide and use a GetYourGuide audio guide instead (save $250). (3) Fly economy for the seniors and take the overnight flight (save $800–1,200). (4) Take the ferry TO Naxos but fly back from Crete in economy connecting (saves nothing — connection is already in the budget). Conversely, <strong>worth the upgrade:</strong> The private guide at Knossos ($300) and the Tamam dinner reservation ($175) are the two experiences that scale the trip's quality the most per dollar.
+  </div>
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- MASTER CHECKLIST                            -->
+<!-- ═══════════════════════════════════════════ -->
+<section class="section" id="checklist">
+<div class="wrap">
+  <div class="sec-eyebrow">Section 08 — Action Plan</div>
+  <h2 class="sec-title">Master Booking Checklist</h2>
+  <p class="sec-sub">Everything you need to pre-book, organized by urgency. Click to mark done.</p>
+
+  <div class="master-ck">
+    <div class="ck-col ck-now">
+      <h4>🔴 Book This Week</h4>
+      <ul class="ck-list">
+        <li class="ck-item" onclick="toggle(this)"><div class="ck-box">□</div><div><div class="ck-title">✈ Emirates EK209 EWR→ATH, May 22 (5 passengers)</div><div class="ck-desc">Also book return HER→ATH→EWR May 31. Book as open-jaw ticket. ~$480–680/person RT economy. Emirates includes 1 checked bag. Consider premium economy upgrade for 2 seniors.</div><div class="ck-links"><a href="https://www.emirates.com/us/english/book/fly/" target="_blank" class="ckl ath">→ emirates.com</a><a href="https://www.google.com/flights" target="_blank" class="ckl ath">→ Google Flights</a></div></div></li>
+        <li class="ck-item" onclick="toggle(this)"><div class="ck-box">□</div><div><div class="ck-title">🎟 Acropolis Timed Entry — 8:00 AM, May 24</div><div class="ck-desc">5× tickets · €30/person = €150 · Book via GetYourGuide (refundable) or official Greek gov't site (non-refundable). Available NOW. Peak slots sell out weeks ahead. 8 AM is essential for avoiding cruise-ship crowds arriving at 9–11 AM.</div><div class="ck-links"><a href="https://www.getyourguide.com/acropolis-l3775/" target="_blank" class="ckl ath">→ GetYourGuide (refundable)</a><a href="https://hhticket.gr" target="_blank" class="ckl ath">→ Official (non-refundable)</a></div></div></li>
+        <li class="ck-item" onclick="toggle(this)"><div class="ck-box">□</div><div><div class="ck-title">🏨 Hotel Electra Palace Athens — May 23–25 (3 rooms, 2 nights)</div><div class="ck-desc">~$195–240/room/nt · Rooftop pool with Acropolis view · Central · Accessible. Request ground floor or elevator room for seniors. Free cancellation window — book now, adjust later.</div><div class="ck-links"><a href="https://www.booking.com/hotel/gr/electra-palace-athens.en-gb.html" target="_blank" class="ckl ath">→ Booking.com</a><a href="https://www.electrahotels.gr/hotels/electra-palace-athens/" target="_blank" class="ckl ath">→ Official Site</a></div></div></li>
+        <li class="ck-item" onclick="toggle(this)"><div class="ck-box">□</div><div><div class="ck-title">🏨 Hotel Doupiani House, Kastraki — May 25–27 (3 rooms, 2 nights)</div><div class="ck-desc">The iconic "balcony of Meteora." Panoramic view rooms, free breakfast, free parking. ~$105–140/room/nt. Request view rooms. No prepayment required per their policy — call to confirm availability for your dates.</div><div class="ck-links"><a href="https://www.booking.com/hotel/gr/doupiani-house.html" target="_blank" class="ckl met">→ Booking.com</a><a href="https://www.doupianihouse.gr" target="_blank" class="ckl met">→ Official Site (direct)</a></div></div></li>
+        <li class="ck-item" onclick="toggle(this)"><div class="ck-box">□</div><div><div class="ck-title">🏨 Naxos Hotel — May 27–30 (3 rooms, 3 nights)</div><div class="ck-desc">Naxos Magic Village (Plaka Beach, pool, great breakfast, ~$140/room) or Kavos Naxos Boutique (splurge, pool, sea views, ~$250/room). Either will book up for late May — secure now.</div><div class="ck-links"><a href="https://www.booking.com/hotel/gr/naxos-magic-village.html" target="_blank" class="ckl nax">→ Naxos Magic Village</a><a href="https://www.booking.com/hotel/gr/kavos-naxos-boutique.html" target="_blank" class="ckl nax">→ Kavos Boutique</a></div></div></li>
+        <li class="ck-item" onclick="toggle(this)"><div class="ck-box">□</div><div><div class="ck-title">🏨 Crete Hotel — May 30–Jun 1 (3 rooms, 3 nights)</div><div class="ck-desc">Kapsaliana Village Hotel (best experience, ~$240/room, restored Venetian village near Rethymno — central to all Crete sites) is the top pick. Book now. Alternatively: Minos Palace near Heraklion if prioritizing Knossos convenience.</div><div class="ck-links"><a href="https://www.booking.com/hotel/gr/kapsaliana-village-hotel.html" target="_blank" class="ckl crt">→ Kapsaliana Village</a><a href="https://www.booking.com/searchresults.html?dest_id=-814878&dest_type=city&checkin=2026-05-30&checkout=2026-06-02" target="_blank" class="ckl crt">→ Search Crete</a></div></div></li>
+      </ul>
+    </div>
+
+    <div class="ck-col ck-week">
+      <h4>🟠 This Month (March–April 2026)</h4>
+      <ul class="ck-list">
+        <li class="ck-item" onclick="toggle(this)"><div class="ck-box">□</div><div><div class="ck-title">🚗 Rental Car Mainland: ATH Airport, May 25–28 (3 days, 7-seat)</div><div class="ck-desc">Pick up ATH airport May 25 morning, drop off ATH airport May 28. 7-seat MPV (Sixt, Europcar, or Discover Cars to compare). ~€80–100/day. Full insurance recommended. Automatic transmission if preferred.</div><div class="ck-links"><a href="https://www.discovercars.com/greece/athens" target="_blank" class="ckl ath">→ Discover Cars (compare)</a><a href="https://www.sixt.com/car-rental/greece/athens/" target="_blank" class="ckl ath">→ Sixt Athens</a></div></div></li>
+        <li class="ck-item" onclick="toggle(this)"><div class="ck-box">□</div><div><div class="ck-title">🚗 Rental Car Crete: HER Airport, May 30–Jun 1 (3 days)</div><div class="ck-desc">7-seat MPV or large SUV. Heraklion Airport pickup. Drop at Heraklion or Chania (confirm one-way fee). ~€65–85/day. Book through Discover Cars or directly with Europcar Crete.</div><div class="ck-links"><a href="https://www.discovercars.com/greece/crete" target="_blank" class="ckl crt">→ Discover Cars Crete</a><a href="https://www.europcar.gr" target="_blank" class="ckl crt">→ Europcar Greece</a></div></div></li>
+        <li class="ck-item" onclick="toggle(this)"><div class="ck-box">□</div><div><div class="ck-title">🚢 Ferry: Piraeus→Naxos, May 27 (~1:30 PM departure)</div><div class="ck-desc">Blue Star Ferries. Economy passenger (no cabin needed, 5.5 hrs) · ~€35–55/person. Book via Ferryhopper or directly on Blue Star. Alternatively: book flights JNX May 27 via Sky Express (faster, more comfortable).</div><div class="ck-links"><a href="https://www.ferryhopper.com/en#/" target="_blank" class="ckl nax">→ Ferryhopper (compare all)</a><a href="https://www.bluestarferries.com" target="_blank" class="ckl nax">→ Blue Star official</a></div></div></li>
+        <li class="ck-item" onclick="toggle(this)"><div class="ck-box">□</div><div><div class="ck-title">✈ Flight Naxos→Crete: JNX→HER or ATH→HER, May 30</div><div class="ck-desc">Aegean Air or Olympic Air · ~€70–120/person · Connection usually in Athens (ATH). 5× = $385–660. Also book return ATH→EWR for Jun 1 as part of your initial Emirates booking.</div><div class="ck-links"><a href="https://en.aegeanair.com" target="_blank" class="ckl crt">→ Aegean Air</a><a href="https://www.olympicair.com" target="_blank" class="ckl crt">→ Olympic Air</a></div></div></li>
+        <li class="ck-item" onclick="toggle(this)"><div class="ck-box">□</div><div><div class="ck-title">🎟 Private Guide — Athens Acropolis + Agora (May 24)</div><div class="ck-desc">Private licensed archaeologist guide · 4–5 hours · ~$280–380 for group · Morning 8 AM with your Acropolis timed entry. Transforms the visit from "impressive ruins" to unforgettable history. Book via Viator or GetYourGuide private tour options.</div><div class="ck-links"><a href="https://www.viator.com/tours/Athens/Private-Tour-Athens-Half-Day-Sightseeing-Tour/d496-5027PRIVATEATHTOUR" target="_blank" class="ckl ath">→ Viator private</a><a href="https://www.getyourguide.com/athens-l94/private-acropolis-tour-t63745/" target="_blank" class="ckl ath">→ GetYourGuide private</a></div></div></li>
+        <li class="ck-item" onclick="toggle(this)"><div class="ck-box">□</div><div><div class="ck-title">⛵ Naxos Sunset Catamaran Cruise (May 29 evening)</div><div class="ck-desc">4–5 hour sunset sail with dinner/wine · ~$80–100/person · 5× = $400–500. Spectacular Cyclades sunset. Includes snorkel stop. Book via Viator or directly with Naxos sailing operators.</div><div class="ck-links"><a href="https://www.viator.com/Naxos/d4448-ttd" target="_blank" class="ckl nax">→ Viator Naxos</a><a href="https://www.getyourguide.com/naxos-l3781/" target="_blank" class="ckl nax">→ GetYourGuide Naxos</a></div></div></li>
+        <li class="ck-item" onclick="toggle(this)"><div class="ck-box">□</div><div><div class="ck-title">🛡 Travel Insurance — All 5 Travelers</div><div class="ck-desc">Comprehensive policy: trip cancellation, medical evacuation ($100K+), medical care (especially senior cardiac coverage), baggage. Compare Allianz and World Nomads. Buy immediately after booking flights for maximum cancellation coverage window.</div><div class="ck-links"><a href="https://www.insuremytrip.com" target="_blank" class="ckl ath">→ InsureMyTrip (compare)</a><a href="https://www.allianztravelinsurance.com" target="_blank" class="ckl ath">→ Allianz</a></div></div></li>
+        <li class="ck-item" onclick="toggle(this)"><div class="ck-box">□</div><div><div class="ck-title">📋 STEP Registration — All 5 Travelers</div><div class="ck-desc">Smart Traveler Enrollment Program at travel.state.gov. Free, 5 min/person. Enables US Embassy contact in emergencies, automatic safety alerts for Greece.</div><div class="ck-links"><a href="https://step.state.gov" target="_blank" class="ckl ath">→ step.state.gov</a></div></div></li>
+      </ul>
+    </div>
+
+    <div class="ck-col ck-month">
+      <h4>🔵 4–6 Weeks Before (April 2026)</h4>
+      <ul class="ck-list">
+        <li class="ck-item" onclick="toggle(this)"><div class="ck-box">□</div><div><div class="ck-title">🎟 Knossos Palace + Private Guide (May 31 morning)</div><div class="ck-desc">Entry €20/person via hhticket.gr or GetYourGuide · Private guide (licensed) ~$200–280 for group · Combined: ~$380–480. Book guide via Viator "Knossos with Licensed Guide" category. Book early morning slot (8 AM open) before tour buses.</div><div class="ck-links"><a href="https://www.viator.com/tours/Heraklion/Skip-the-Line-Knossos-Palace-Tour-with-Licensed-Guide/d5397-5397KNOSSOSGD" target="_blank" class="ckl crt">→ Viator Knossos</a><a href="https://hhticket.gr" target="_blank" class="ckl crt">→ Official tickets</a></div></div></li>
+        <li class="ck-item" onclick="toggle(this)"><div class="ck-box">□</div><div><div class="ck-title">🍽 Tamam Restaurant Chania — Dinner Reservation (May 31 evening)</div><div class="ck-desc">Chania's most beloved vegetarian-heavy taverna in a restored Ottoman hammam. Not always required in May, but calling ahead for a group of 5 ensures the best table. Call: +30 28210 96080</div><div class="ck-links"><a href="https://www.tamamrestaurant.com" target="_blank" class="ckl crt">→ tamamrestaurant.com</a></div></div></li>
+        <li class="ck-item" onclick="toggle(this)"><div class="ck-box">□</div><div><div class="ck-title">🎟 Acropolis Museum — Separate Ticket (May 24 afternoon)</div><div class="ck-desc">€15/person · 5× = €75 (~$82) · Book online to avoid queue at the door. acropolis-museum.gr — easy booking, select your afternoon time slot.</div><div class="ck-links"><a href="https://www.acropolis-museum.gr/en/content/tickets-booking" target="_blank" class="ckl ath">→ acropolis-museum.gr</a></div></div></li>
+        <li class="ck-item" onclick="toggle(this)"><div class="ck-box">□</div><div><div class="ck-title">🏎 Naxos Local Car/Scooter Rental (May 28–30)</div><div class="ck-desc">1 car (~€45/day) + scooters for the active adults, OR one large van (~€80/day). Book directly with local Naxos operators. Not needed Day 1 (arrive by ferry/plane). 2 days on Naxos.</div><div class="ck-links"><a href="https://www.naxoscar.gr" target="_blank" class="ckl nax">→ naxoscar.gr</a></div></div></li>
+        <li class="ck-item" onclick="toggle(this)"><div class="ck-box">□</div><div><div class="ck-title">📱 Get Greek SIM or Airalo eSIM (before departure)</div><div class="ck-desc">Airalo eSIM: buy online before departing the US, activate on arrival (~$12–15 for 10GB data). All 5 phones should have local data. Google Maps navigation requires data in Crete and on Naxos. Buy one per person or one hotspot phone per family subgroup.</div><div class="ck-links"><a href="https://www.airalo.com/greece" target="_blank" class="ckl ath">→ Airalo eSIM Greece</a></div></div></li>
+        <li class="ck-item" onclick="toggle(this)"><div class="ck-box">□</div><div><div class="ck-title">🎟 Heraklion Archaeological Museum (May 30 afternoon)</div><div class="ck-desc">€15/person · 5× = €75 · Can buy at door but museum is busy in the afternoon — book online for specific time slot.</div><div class="ck-links"><a href="https://heraklionmuseum.gr/en/visit/tickets/" target="_blank" class="ckl crt">→ heraklionmuseum.gr</a></div></div></li>
+        <li class="ck-item" onclick="toggle(this)"><div class="ck-box">□</div><div><div class="ck-title">📦 Passport Validity Check — All 5</div><div class="ck-desc">Must be valid at least 6 months beyond June 1 return date → valid through December 1, 2026 minimum. Renew immediately if any passport expires before then (US passport renewal currently takes 6–8 weeks standard, 2–3 weeks expedited).</div></div></li>
+      </ul>
+    </div>
+
+    <div class="ck-col ck-pre">
+      <h4>🟢 2 Weeks Before Departure (May 2026)</h4>
+      <ul class="ck-list">
+        <li class="ck-item" onclick="toggle(this)"><div class="ck-box">□</div><div><div class="ck-title">🧳 Pack — Greece-Specific Items</div><div class="ck-desc">SPF 50+ sunscreen · Sunglasses + hat · Comfortable walking shoes with grip (cobblestones!) · One warm layer for Meteora evenings · Lightweight linen shirt + wrap skirt/pants (monastery dress code) · Swimwear · Light rain jacket (5% chance) · Euros in cash (€300–400/person; ATM backup) · Universal plug adapter (Type C/F).</div></div></li>
+        <li class="ck-item" onclick="toggle(this)"><div class="ck-box">□</div><div><div class="ck-title">💊 Health Prep — Seniors</div><div class="ck-desc">Bring sufficient supply of all prescription medications + a doctor's note. Hep A vaccine recommended for all (if not already done). Greece has excellent medical care in cities. Travel insurance with senior medical coverage is already purchased. Consider over-the-counter: anti-diarrhea tabs, strong sunblock, blister plasters (walking lots of cobblestones).</div></div></li>
+        <li class="ck-item" onclick="toggle(this)"><div class="ck-box">□</div><div><div class="ck-title">🗺 Pre-download Offline Maps</div><div class="ck-desc">Download offline Google Maps tiles for: Athens, Delphi, Meteora/Kalambaka, Naxos island, Crete. This covers you during ferry crossings and rural driving with no data. Also download Maps.me as backup for rural Crete roads.</div><div class="ck-links"><a href="https://maps.google.com" target="_blank" class="ckl grn">→ Google Maps offline</a></div></div></li>
+        <li class="ck-item" onclick="toggle(this)"><div class="ck-box">□</div><div><div class="ck-title">📁 Share Digital Copies of All Bookings</div><div class="ck-desc">Create a shared Google Drive folder with all 5 travelers: flight confirmations, hotel bookings, activity tickets, passport copies, travel insurance policy, emergency contacts. Each person should have all tickets downloaded to their phone (offline accessible).</div></div></li>
+        <li class="ck-item" onclick="toggle(this)"><div class="ck-box">□</div><div><div class="ck-title">💱 Withdraw Euros Before Departure</div><div class="ck-desc">Withdraw €300–400/person from your US bank before leaving (better exchange rate than airport bureaux de change). Use a no-foreign-fee card (Chase Sapphire, Capital One Venture, Schwab) for ATM withdrawals in Greece as backup. Notify your card issuer of travel dates to prevent fraud blocks.</div></div></li>
+        <li class="ck-item" onclick="toggle(this)"><div class="ck-box">□</div><div><div class="ck-title">🔁 Recheck Travel Advisories</div><div class="ck-desc">Check travel.state.gov for Greece in the week before departure. Given the current Middle East situation (US operations in Iran, March 2026), monitor for any ripple effects on Greece (NATO member, US bases present on Crete). Current Level 2 advisory is primarily for Athens demonstrations — no elevated concern expected.</div><div class="ck-links"><a href="https://travel.state.gov/content/travel/en/international-travel/International-Travel-Country-Information-Pages/Greece.html" target="_blank" class="ckl grn">→ travel.state.gov/Greece</a></div></div></li>
+      </ul>
+    </div>
+  </div>
+</div>
+</section>
+
+<footer>
+  <p><strong>Greece 2026 · Complete Family Trip Planner</strong><br>
+  Prepared for Chatham, NJ · March 2026 · 5 travelers · Athens → Meteora → Naxos → Crete<br><br>
+  Always verify current travel advisories at <strong>travel.state.gov</strong> · Acropolis tickets at <strong>hhticket.gr</strong> or <strong>GetYourGuide</strong> · Ferry schedules at <strong>ferryhopper.com</strong><br>
+  Prices are March 2026 estimates and subject to change. All booking links lead to legitimate third-party booking platforms.</p>
+</footer>
+
+<script>
+window.addEventListener('scroll', () => {
+  const sc = document.documentElement;
+  document.getElementById('pb').style.width = (sc.scrollTop / (sc.scrollHeight - sc.clientHeight) * 100) + '%';
+});
+
+function toggle(item) {
+  const box = item.querySelector('.ck-box');
+  if (box.textContent.trim() === '□') {
+    box.textContent = '✓';
+    item.classList.add('done');
+  } else {
+    box.textContent = '□';
+    item.classList.remove('done');
+  }
+}
+</script>
+</body>
+</html>
